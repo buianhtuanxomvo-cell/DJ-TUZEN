@@ -480,74 +480,72 @@ export default function App() {
           const iComments = findColIndex(headers, ['bình luận', 'nhận xét', 'comment'], -1);
 
           const dataRows = (result.rows || []).filter((r) => (r[iTitle] || '') || (r[iLink] || ''));
-          if (dataRows.length > 0) {
-            const mappedVideos = dataRows.map((r, idx) => {
-              const title = r[iTitle] || `Video Highlight #${idx + 1}`;
-              const desc = r[iDesc] || 'Highlight thực tế tại đêm diễn của DJ TUZEN.';
-              const link = r[iLink] || '';
-              const tag = (iTag !== -1 ? r[iTag] : '') || 'LIVE SET';
-              const duration = (iDuration !== -1 ? r[iDuration] : '') || '03:00';
-              const baseViews = parseInt(String(r[iViews] || '').replace(/[^\d]/g, ''), 10) || 0;
-              const baseLikes = parseInt(String(r[iLikes] || '').replace(/[^\d]/g, ''), 10) || 0;
-              const videoKey = link || `video-${idx}`;
-              const cover = resolveCover(link, iCover !== -1 ? r[iCover] : undefined, idx);
+          const mappedVideos = dataRows.map((r, idx) => {
+            const title = r[iTitle] || `Video Highlight #${idx + 1}`;
+            const desc = r[iDesc] || 'Highlight thực tế tại đêm diễn của DJ TUZEN.';
+            const link = r[iLink] || '';
+            const tag = (iTag !== -1 ? r[iTag] : '') || 'LIVE SET';
+            const duration = (iDuration !== -1 ? r[iDuration] : '') || '03:00';
+            const baseViews = parseInt(String(r[iViews] || '').replace(/[^\d]/g, ''), 10) || 0;
+            const baseLikes = parseInt(String(r[iLikes] || '').replace(/[^\d]/g, ''), 10) || 0;
+            const videoKey = link || `video-${idx}`;
+            const cover = resolveCover(link, iCover !== -1 ? r[iCover] : undefined, idx);
 
-              if (iComments !== -1 && r[iComments]) {
-                const lines = String(r[iComments])
-                  .split(/\r?\n/)
-                  .map((l) => l.trim())
-                  .filter(Boolean);
-                if (lines.length > 0) {
-                  summaryCommentsMap[videoKey] = lines.map((line, lineIdx) => {
-                    const colonIdx = line.indexOf(':');
-                    const cName = colonIdx > 0 ? line.slice(0, colonIdx).trim() : 'Khách hàng';
-                    const cText = colonIdx > 0 ? line.slice(colonIdx + 1).trim() : line;
-                    const initials =
-                      cName
-                        .split(/\s+/)
-                        .slice(0, 2)
-                        .map((w) => (w[0] ? w[0].toUpperCase() : ''))
-                        .join('') || 'KH';
-                    return {
-                      id: `vrow_${idx}_${lineIdx}`,
-                      name: cName || 'Khách hàng',
-                      initials,
-                      text: cText,
-                      createdAt: Date.now() - (lineIdx + 1) * 60000,
-                      likes: 0,
-                      liked: false,
-                    };
-                  });
-                }
+            if (iComments !== -1 && r[iComments]) {
+              const lines = String(r[iComments])
+                .split(/\r?\n/)
+                .map((l) => l.trim())
+                .filter(Boolean);
+              if (lines.length > 0) {
+                summaryCommentsMap[videoKey] = lines.map((line, lineIdx) => {
+                  const colonIdx = line.indexOf(':');
+                  const cName = colonIdx > 0 ? line.slice(0, colonIdx).trim() : 'Khách hàng';
+                  const cText = colonIdx > 0 ? line.slice(colonIdx + 1).trim() : line;
+                  const initials =
+                    cName
+                      .split(/\s+/)
+                      .slice(0, 2)
+                      .map((w) => (w[0] ? w[0].toUpperCase() : ''))
+                      .join('') || 'KH';
+                  return {
+                    id: `vrow_${idx}_${lineIdx}`,
+                    name: cName || 'Khách hàng',
+                    initials,
+                    text: cText,
+                    createdAt: Date.now() - (lineIdx + 1) * 60000,
+                    likes: 0,
+                    liked: false,
+                  };
+                });
               }
-
-              return {
-                id: videoKey,
-                title,
-                desc,
-                link,
-                tag,
-                duration,
-                baseViews,
-                baseLikes,
-                cover,
-              };
-            });
-
-            currentVideosList = mappedVideos;
-            setVideos(mappedVideos);
-            setVideoStats((prev) => {
-              const next: VideoStatsMap = {};
-              for (const [vid, cur] of Object.entries(prev)) {
-                if (cur?.liked) {
-                  next[vid] = { views: 0, liked: true, likeOffset: 0 };
-                }
-              }
-              return next;
-            });
-            if (!userInteractedWithVideoRef.current && mappedVideos[0]?.link) {
-              setInlinePlayingId(mappedVideos[0].id);
             }
+
+            return {
+              id: videoKey,
+              title,
+              desc,
+              link,
+              tag,
+              duration,
+              baseViews,
+              baseLikes,
+              cover,
+            };
+          });
+
+          currentVideosList = mappedVideos;
+          setVideos(mappedVideos);
+          setVideoStats((prev) => {
+            const next: VideoStatsMap = {};
+            for (const [vid, cur] of Object.entries(prev)) {
+              if (cur?.liked) {
+                next[vid] = { views: 0, liked: true, likeOffset: 0 };
+              }
+            }
+            return next;
+          });
+          if (!userInteractedWithVideoRef.current) {
+            setInlinePlayingId(mappedVideos[0]?.link ? mappedVideos[0].id : null);
           }
         }
 

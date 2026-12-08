@@ -73,27 +73,4 @@ export const INITIAL_RENTALS: RentalItem[] = [
   },
 ];
 
-export const INITIAL_VIDEOS: HighlightVideo[] = [
-  {
-    id: 'https://youtu.be/K87jWRFG7g0?si=DuB4vrEPmHdG7U-5',
-    title: 'SÚNG KHÓI',
-    desc: 'súng khói cùng nhạc vinahouse cực xung',
-    link: 'https://youtu.be/K87jWRFG7g0?si=DuB4vrEPmHdG7U-5',
-    tag: 'LIVE SET',
-    duration: '03:00',
-    baseViews: 0,
-    baseLikes: 0,
-    cover: 'https://img.youtube.com/vi/K87jWRFG7g0/hqdefault.jpg',
-  },
-  {
-    id: 'https://youtu.be/1CmCQusDv0c?si=unrRIXNsDBTbxA6A',
-    title: 'DJ TUZEN x MC Sơn Ca',
-    desc: 'Vinahouse Căng xung Tươi',
-    link: 'https://youtu.be/1CmCQusDv0c?si=unrRIXNsDBTbxA6A',
-    tag: 'LIVE SET',
-    duration: '03:00',
-    baseViews: 0,
-    baseLikes: 0,
-    cover: 'https://img.youtube.com/vi/1CmCQusDv0c/hqdefault.jpg',
-  },
-];
+export const INITIAL_VIDEOS: HighlightVideo[] = [];

@@ -15,6 +15,30 @@ function formatTimeSec(sec: number): string {
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 }
 
+function computeMobilePortraitViewport(): {
+  isMobilePortrait: boolean;
+  modalHeightPx: number | null;
+} {
+  if (typeof window === 'undefined') {
+    return { isMobilePortrait: false, modalHeightPx: null };
+  }
+  const vw = window.innerWidth || 0;
+  const vh = window.innerHeight || 0;
+  const minScreen = Math.min(window.screen?.width || vw, window.screen?.height || vh);
+  const isCoarse =
+    typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+  const isPortrait = vh > vw;
+  const isMobilePortrait = isPortrait && (vw < 1000 || minScreen < 900 || isCoarse);
+  if (!isMobilePortrait) {
+    return { isMobilePortrait: false, modalHeightPx: null };
+  }
+  const rawZoom = Number(document.body.style.zoom);
+  const zoomFactor =
+    vw > 0 && vw < 1200 && Number.isFinite(rawZoom) && rawZoom > 0 && rawZoom < 1 ? rawZoom : 1;
+  const modalHeightPx = Math.max(680, Math.round((vh * 0.94) / zoomFactor));
+  return { isMobilePortrait: true, modalHeightPx };
+}
+
 interface VideoPreviewModalProps {
   video: HighlightVideo | null;
   videos: HighlightVideo[];
@@ -63,6 +87,7 @@ export function VideoPreviewModal({
   });
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isModalPlaying, setIsModalPlaying] = useState(false);
+  const [mobileViewport, setMobileViewport] = useState(() => computeMobilePortraitViewport());
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
@@ -127,6 +152,17 @@ export function VideoPreviewModal({
       tapTimerRef.current = null;
     }
     lastTapRef.current = null;
+  }, [video?.id]);
+
+  useEffect(() => {
+    const syncViewport = () => setMobileViewport(computeMobilePortraitViewport());
+    syncViewport();
+    window.addEventListener('resize', syncViewport);
+    window.addEventListener('orientationchange', syncViewport);
+    return () => {
+      window.removeEventListener('resize', syncViewport);
+      window.removeEventListener('orientationchange', syncViewport);
+    };
   }, [video?.id]);
 
   useEffect(() => {
@@ -770,6 +806,12 @@ export function VideoPreviewModal({
     onToggleCommentLike(video.id, commentId);
   };
 
+  const isMobilePortrait = mobileViewport.isMobilePortrait;
+  const mobileModalStyle =
+    !isFullscreen && isMobilePortrait && mobileViewport.modalHeightPx
+      ? { height: `${mobileViewport.modalHeightPx}px` }
+      : undefined;
+
   return (
     <div
       id="video-modal"
@@ -779,6 +821,8 @@ export function VideoPreviewModal({
       className={
         isFullscreen
           ? 'fixed inset-0 z-50 bg-black flex items-center justify-center p-0'
+          : isMobilePortrait
+          ? 'fixed inset-0 z-50 bg-night-surface/90 backdrop-blur-sm flex items-center justify-center p-3'
           : 'fixed inset-0 z-50 bg-night-surface/85 backdrop-blur-sm flex items-center justify-center p-gutter-md'
       }
       role="dialog"
@@ -786,16 +830,23 @@ export function VideoPreviewModal({
       aria-label={video.title}
     >
       <div
+        style={mobileModalStyle}
         className={
           isFullscreen
             ? 'bg-black w-full h-full max-w-none max-h-none flex flex-col overflow-hidden'
+            : isMobilePortrait
+            ? 'bg-night-surface-container border border-night-outline rounded-xl w-full max-h-none flex flex-col overflow-hidden shadow-2xl'
             : 'bg-night-surface-container border border-night-outline rounded-xl max-w-6xl w-full h-[82vh] max-h-[780px] flex flex-row overflow-hidden shadow-2xl'
         }
       >
-        {/* Left Column: Expanded Video Stage + Swipe Up to Watch More */}
+        {/* Left / Top Column: Expanded Video Stage + Swipe Up to Watch More */}
         <div
           ref={stageRef}
-          className="flex-1 min-h-0 flex flex-col bg-black relative select-none overflow-hidden"
+          className={
+            !isFullscreen && isMobilePortrait
+              ? 'h-[55%] shrink-0 min-h-0 flex flex-col bg-black relative select-none overflow-hidden'
+              : 'flex-1 min-h-0 flex flex-col bg-black relative select-none overflow-hidden'
+          }
           onWheel={(e) => handleWheelNavigate(e.deltaX, e.deltaY)}
         >
           <HeaderArgbLed
@@ -803,14 +854,18 @@ export function VideoPreviewModal({
             className="pointer-events-none absolute inset-x-0 top-0 h-8 overflow-hidden z-20"
           />
 
-          {/* Floating Close Button (during fullscreen) */}
+          {/* Floating Close Button (fullscreen & mobile portrait) */}
           <button
             type="button"
             onClick={handleCloseModal}
             aria-label="Đóng video"
-            className={`${isFullscreen ? 'inline-flex' : 'hidden'} absolute top-3 right-3 z-30 items-center justify-center w-9 h-9 rounded-full bg-night-surface-low/85 border border-night-outline text-night-on-surface hover:bg-night-primary hover:text-night-on-primary transition-colors cursor-pointer`}
+            className={`${isFullscreen || isMobilePortrait ? 'inline-flex' : 'hidden'} absolute top-3 right-3 z-30 items-center justify-center ${
+              isMobilePortrait && !isFullscreen ? 'w-12 h-12' : 'w-9 h-9'
+            } rounded-full bg-night-surface-low/85 border border-night-outline text-night-on-surface hover:bg-night-primary hover:text-night-on-primary transition-colors cursor-pointer`}
           >
-            <span className="material-symbols-outlined text-[20px]">close</span>
+            <span className={`material-symbols-outlined ${isMobilePortrait && !isFullscreen ? 'text-[26px]' : 'text-[20px]'}`}>
+              close
+            </span>
           </button>
 
           {/* Video Viewport */}
@@ -988,16 +1043,26 @@ export function VideoPreviewModal({
             onPointerMove={handleSwipePointerMove}
             onPointerUp={(e) => handleSwipePointerEnd(e, true)}
             onPointerCancel={(e) => handleSwipePointerEnd(e, false)}
-            className="px-gutter-md py-2.5 bg-night-surface-low/95 border-t border-night-outline flex items-center justify-between gap-gutter-sm shrink-0 touch-none cursor-grab active:cursor-grabbing"
+            className={`bg-night-surface-low/95 border-t border-night-outline flex items-center justify-between gap-gutter-sm shrink-0 touch-none cursor-grab active:cursor-grabbing ${
+              !isFullscreen && isMobilePortrait ? 'px-5 py-3.5' : 'px-gutter-md py-2.5'
+            }`}
           >
             <div className="flex items-center gap-gutter-sm min-w-0">
-              <span className="font-mono text-mono-sm text-night-secondary uppercase whitespace-nowrap">
+              <span
+                className={`font-mono text-night-secondary uppercase whitespace-nowrap ${
+                  !isFullscreen && isMobilePortrait ? 'text-[18px]' : 'text-mono-sm'
+                }`}
+              >
                 {video.tag}
               </span>
               <span className="text-night-outline" aria-hidden="true">
                 ·
               </span>
-              <span className="font-mono text-mono-sm text-night-on-surface-variant tabular-nums whitespace-nowrap">
+              <span
+                className={`font-mono text-night-on-surface-variant tabular-nums whitespace-nowrap ${
+                  !isFullscreen && isMobilePortrait ? 'text-[18px]' : 'text-mono-sm'
+                }`}
+              >
                 {timeline.duration > 0
                   ? `${formatTimeSec(timeline.currentTime)} / ${formatTimeSec(timeline.duration)}`
                   : video.duration}
@@ -1007,7 +1072,11 @@ export function VideoPreviewModal({
                   <span className="text-night-outline" aria-hidden="true">
                     ·
                   </span>
-                  <span className="font-mono text-mono-sm text-night-on-surface-variant tabular-nums whitespace-nowrap">
+                  <span
+                    className={`font-mono text-night-on-surface-variant tabular-nums whitespace-nowrap ${
+                      !isFullscreen && isMobilePortrait ? 'text-[18px]' : 'text-mono-sm'
+                    }`}
+                  >
                     {currentIndex + 1}/{videos.length}
                   </span>
                 </>
@@ -1018,8 +1087,17 @@ export function VideoPreviewModal({
               className="flex items-center gap-gutter-md shrink-0"
               onPointerDown={(e) => e.stopPropagation()}
             >
-              <span className="inline-flex items-center gap-1.5 font-mono text-mono-sm text-night-on-surface-variant tabular-nums whitespace-nowrap">
-                <span className="material-symbols-outlined text-[16px] text-night-secondary" aria-hidden="true">
+              <span
+                className={`inline-flex items-center gap-1.5 font-mono text-night-on-surface-variant tabular-nums whitespace-nowrap ${
+                  !isFullscreen && isMobilePortrait ? 'text-[18px]' : 'text-mono-sm'
+                }`}
+              >
+                <span
+                  className={`material-symbols-outlined text-night-secondary ${
+                    !isFullscreen && isMobilePortrait ? 'text-[22px]' : 'text-[16px]'
+                  }`}
+                  aria-hidden="true"
+                >
                   visibility
                 </span>
                 <span>{totalViews} lượt xem</span>
@@ -1033,11 +1111,20 @@ export function VideoPreviewModal({
                 title={entry.liked ? 'Bỏ tim' : 'Thả tim'}
                 className={
                   entry.liked
-                    ? 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-night-primary/20 border border-night-primary-bright text-night-primary-bright shadow-[0_0_16px_-4px_rgba(255,77,121,0.55)] transition-colors font-mono text-mono-sm tabular-nums cursor-pointer whitespace-nowrap shrink-0'
-                    : 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-night-surface-container border border-night-outline text-night-on-surface-variant hover:border-night-primary-bright hover:text-night-primary-bright transition-colors font-mono text-mono-sm tabular-nums cursor-pointer whitespace-nowrap shrink-0'
+                    ? `inline-flex items-center gap-1.5 rounded-full bg-night-primary/20 border border-night-primary-bright text-night-primary-bright shadow-[0_0_16px_-4px_rgba(255,77,121,0.55)] transition-colors font-mono tabular-nums cursor-pointer whitespace-nowrap shrink-0 ${
+                        !isFullscreen && isMobilePortrait ? 'px-4 py-1.5 text-[18px]' : 'px-3 py-1 text-mono-sm'
+                      }`
+                    : `inline-flex items-center gap-1.5 rounded-full bg-night-surface-container border border-night-outline text-night-on-surface-variant hover:border-night-primary-bright hover:text-night-primary-bright transition-colors font-mono tabular-nums cursor-pointer whitespace-nowrap shrink-0 ${
+                        !isFullscreen && isMobilePortrait ? 'px-4 py-1.5 text-[18px]' : 'px-3 py-1 text-mono-sm'
+                      }`
                 }
               >
-                <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+                <span
+                  className={`material-symbols-outlined ${
+                    !isFullscreen && isMobilePortrait ? 'text-[20px]' : 'text-[15px]'
+                  }`}
+                  aria-hidden="true"
+                >
                   favorite
                 </span>
                 <span>{totalLikes} thích</span>
@@ -1052,10 +1139,17 @@ export function VideoPreviewModal({
                 className={
                   isFullscreen
                     ? 'inline-flex items-center justify-center w-8 h-8 rounded-full bg-night-secondary/20 border border-night-secondary text-night-secondary transition-colors cursor-pointer shrink-0'
-                    : 'inline-flex items-center justify-center w-8 h-8 rounded-full bg-night-surface-container border border-night-outline text-night-on-surface hover:border-night-secondary hover:text-night-secondary transition-colors cursor-pointer shrink-0'
+                    : `inline-flex items-center justify-center rounded-full bg-night-surface-container border border-night-outline text-night-on-surface hover:border-night-secondary hover:text-night-secondary transition-colors cursor-pointer shrink-0 ${
+                        isMobilePortrait ? 'w-11 h-11' : 'w-8 h-8'
+                      }`
                 }
               >
-                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                <span
+                  className={`material-symbols-outlined ${
+                    !isFullscreen && isMobilePortrait ? 'text-[24px]' : 'text-[18px]'
+                  }`}
+                  aria-hidden="true"
+                >
                   {isFullscreen ? 'fullscreen_exit' : 'fullscreen'}
                 </span>
               </button>
@@ -1063,21 +1157,35 @@ export function VideoPreviewModal({
           </div>
         </div>
 
-        {/* Right Column: Title, Description, Comments List & Input */}
+        {/* Right / Bottom Column: Title, Description, Comments List & Input */}
         <aside
           className={
             isFullscreen
               ? 'hidden'
+              : isMobilePortrait
+              ? 'w-full flex-1 min-h-0 border-t border-night-outline bg-night-surface-container flex flex-col'
               : 'w-[400px] shrink-0 border-l border-night-outline bg-night-surface-container flex flex-col min-h-0'
           }
         >
           {/* Top Title, Description + Desktop Close Button */}
-          <div className="px-gutter-lg py-gutter-md border-b border-night-outline flex items-start justify-between gap-gutter-md shrink-0">
-            <div className="flex flex-col gap-1 min-w-0">
-              <h3 className="font-title text-title-lg text-night-on-surface text-balance">
+          <div
+            className={`border-b border-night-outline flex items-start justify-between gap-gutter-md shrink-0 ${
+              isMobilePortrait ? 'px-6 py-4' : 'px-gutter-lg py-gutter-md'
+            }`}
+          >
+            <div className="flex flex-col gap-1.5 min-w-0">
+              <h3
+                className={`font-title text-night-on-surface text-balance ${
+                  isMobilePortrait ? 'text-[26px] leading-snug' : 'text-title-lg'
+                }`}
+              >
                 {video.title}
               </h3>
-              <p className="font-body text-body-md text-night-on-surface-variant text-pretty leading-relaxed">
+              <p
+                className={`font-body text-night-on-surface-variant text-pretty leading-relaxed ${
+                  isMobilePortrait ? 'text-[20px]' : 'text-body-md'
+                }`}
+              >
                 {video.desc}
               </p>
             </div>
@@ -1085,21 +1193,40 @@ export function VideoPreviewModal({
               type="button"
               onClick={handleCloseModal}
               aria-label="Đóng video"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-night-surface-high text-night-on-surface hover:bg-night-primary hover:text-night-on-primary transition-colors cursor-pointer shrink-0"
+              className={`${
+                isMobilePortrait ? 'hidden' : 'inline-flex'
+              } items-center justify-center w-9 h-9 rounded-full bg-night-surface-high text-night-on-surface hover:bg-night-primary hover:text-night-on-primary transition-colors cursor-pointer shrink-0`}
             >
               <span className="material-symbols-outlined text-[20px]">close</span>
             </button>
           </div>
 
           {/* Comments Sub-Header */}
-          <div className="px-gutter-lg py-2.5 border-b border-night-outline bg-night-surface-low/50 flex items-center justify-between gap-gutter-sm shrink-0">
-            <span className="inline-flex items-center gap-1.5 font-mono text-mono-sm text-night-secondary uppercase">
-              <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+          <div
+            className={`border-b border-night-outline bg-night-surface-low/50 flex items-center justify-between gap-gutter-sm shrink-0 ${
+              isMobilePortrait ? 'px-6 py-3' : 'px-gutter-lg py-2.5'
+            }`}
+          >
+            <span
+              className={`inline-flex items-center gap-2 font-mono text-night-secondary uppercase ${
+                isMobilePortrait ? 'text-[18px]' : 'text-mono-sm'
+              }`}
+            >
+              <span
+                className={`material-symbols-outlined ${
+                  isMobilePortrait ? 'text-[20px]' : 'text-[15px]'
+                }`}
+                aria-hidden="true"
+              >
                 chat_bubble
               </span>
               <span>Bình luận</span>
             </span>
-            <span className="font-mono text-mono-sm text-night-on-surface-variant tabular-nums">
+            <span
+              className={`font-mono text-night-on-surface-variant tabular-nums ${
+                isMobilePortrait ? 'text-[18px]' : 'text-mono-sm'
+              }`}
+            >
               {currentComments.length}
             </span>
           </div>
@@ -1107,14 +1234,20 @@ export function VideoPreviewModal({
           {/* Scrollable Comments Feed */}
           <div
             ref={commentListRef}
-            className="flex-1 min-h-0 overflow-y-auto overscroll-contain scroll-smooth comment-scroll p-gutter-lg flex flex-col gap-gutter-sm"
+            className={`flex-1 min-h-0 overflow-y-auto overscroll-contain scroll-smooth comment-scroll flex flex-col ${
+              isMobilePortrait ? 'px-6 py-4 gap-3.5' : 'p-gutter-lg gap-gutter-sm'
+            }`}
           >
             {currentComments.length === 0 ? (
               <div className="flex-1 flex flex-col items-center justify-center py-8 text-center gap-2">
                 <span className="material-symbols-outlined text-headline-md text-night-outline" aria-hidden="true">
                   forum
                 </span>
-                <p className="font-body text-[13px] text-night-on-surface-variant max-w-[26ch]">
+                <p
+                  className={`font-body text-night-on-surface-variant max-w-[30ch] ${
+                    isMobilePortrait ? 'text-[19px]' : 'text-[13px]'
+                  }`}
+                >
                   Chưa có bình luận nào cho video này. Hãy là người đầu tiên chia sẻ cảm nhận!
                 </p>
               </div>
@@ -1122,22 +1255,36 @@ export function VideoPreviewModal({
               currentComments.map((item) => (
                 <article
                   key={item.id}
-                  className="bg-night-surface-low border border-night-outline rounded-lg p-3 flex flex-col gap-1.5 shrink-0"
+                  className={`bg-night-surface-low border border-night-outline rounded-lg flex flex-col shrink-0 ${
+                    isMobilePortrait ? 'p-4 gap-2' : 'p-3 gap-1.5'
+                  }`}
                 >
                   <div className="flex items-center justify-between gap-gutter-sm">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-night-primary/20 border border-night-primary-bright font-mono text-[10px] text-night-primary-bright shrink-0">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span
+                        className={`inline-flex items-center justify-center rounded-full bg-night-primary/20 border border-night-primary-bright font-mono text-night-primary-bright shrink-0 ${
+                          isMobilePortrait ? 'w-9 h-9 text-[14px]' : 'w-6 h-6 text-[10px]'
+                        }`}
+                      >
                         {item.initials || 'KH'}
                       </span>
-                      <span className="font-label text-label-sm text-night-on-surface truncate">
+                      <span
+                        className={`font-label text-night-on-surface truncate ${
+                          isMobilePortrait ? 'text-[19px]' : 'text-label-sm'
+                        }`}
+                      >
                         {item.name || 'Khách hàng'}
                       </span>
-                      <span className="font-mono text-[11px] text-night-on-surface-variant whitespace-nowrap">
+                      <span
+                        className={`font-mono text-night-on-surface-variant whitespace-nowrap ${
+                          isMobilePortrait ? 'text-[16px]' : 'text-[11px]'
+                        }`}
+                      >
                         · {formatCommentTime(item.createdAt)}
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-1.5 shrink-0">
+                    <div className="flex items-center gap-2 shrink-0">
                       <button
                         type="button"
                         onClick={() => toggleCommentLike(item.id)}
@@ -1146,11 +1293,20 @@ export function VideoPreviewModal({
                         title={item.liked ? 'Bỏ tim' : 'Thả tim'}
                         className={
                           item.liked
-                            ? 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-night-primary/20 border border-night-primary-bright text-night-primary-bright transition-colors font-mono text-[11px] tabular-nums cursor-pointer shrink-0'
-                            : 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-night-surface border border-night-outline text-night-on-surface-variant hover:text-night-primary-bright hover:border-night-primary-bright transition-colors font-mono text-[11px] tabular-nums cursor-pointer shrink-0'
+                            ? `inline-flex items-center gap-1 rounded-full bg-night-primary/20 border border-night-primary-bright text-night-primary-bright transition-colors font-mono tabular-nums cursor-pointer shrink-0 ${
+                                isMobilePortrait ? 'px-3 py-1 text-[16px]' : 'px-2 py-0.5 text-[11px]'
+                              }`
+                            : `inline-flex items-center gap-1 rounded-full bg-night-surface border border-night-outline text-night-on-surface-variant hover:text-night-primary-bright hover:border-night-primary-bright transition-colors font-mono tabular-nums cursor-pointer shrink-0 ${
+                                isMobilePortrait ? 'px-3 py-1 text-[16px]' : 'px-2 py-0.5 text-[11px]'
+                              }`
                         }
                       >
-                        <span className="material-symbols-outlined text-[13px]" aria-hidden="true">
+                        <span
+                          className={`material-symbols-outlined ${
+                            isMobilePortrait ? 'text-[18px]' : 'text-[13px]'
+                          }`}
+                          aria-hidden="true"
+                        >
                           favorite
                         </span>
                         <span>{item.likes || 0}</span>
@@ -1162,16 +1318,27 @@ export function VideoPreviewModal({
                           onClick={() => onDeleteComment(video.id, item.id)}
                           aria-label="Xoá bình luận"
                           title="Xoá bình luận"
-                          className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-night-surface border border-night-outline text-night-on-surface-variant hover:text-night-primary-bright hover:border-night-primary-bright transition-colors cursor-pointer shrink-0"
+                          className={`inline-flex items-center justify-center rounded-full bg-night-surface border border-night-outline text-night-on-surface-variant hover:text-night-primary-bright hover:border-night-primary-bright transition-colors cursor-pointer shrink-0 ${
+                            isMobilePortrait ? 'w-9 h-9' : 'w-6 h-6'
+                          }`}
                         >
-                          <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
+                          <span
+                            className={`material-symbols-outlined ${
+                              isMobilePortrait ? 'text-[20px]' : 'text-[14px]'
+                            }`}
+                            aria-hidden="true"
+                          >
                             delete
                           </span>
                         </button>
                       )}
                     </div>
                   </div>
-                  <p className="font-body text-[13px] leading-snug text-night-on-surface-variant">
+                  <p
+                    className={`font-body leading-snug text-night-on-surface-variant ${
+                      isMobilePortrait ? 'text-[19px]' : 'text-[13px]'
+                    }`}
+                  >
                     {item.text}
                   </p>
                 </article>
@@ -1182,9 +1349,11 @@ export function VideoPreviewModal({
           {/* Write Comment Form */}
           <form
             onSubmit={handleSubmitComment}
-            className="p-gutter-md border-t border-night-outline bg-night-surface-low/70 flex flex-col gap-2 shrink-0"
+            className={`border-t border-night-outline bg-night-surface-low/70 flex flex-col gap-2 shrink-0 ${
+              isMobilePortrait ? 'px-6 py-4' : 'p-gutter-md'
+            }`}
           >
-            <div className="flex items-center gap-2">
+            <div className={`flex items-center ${isMobilePortrait ? 'gap-3' : 'gap-2'}`}>
               <input
                 ref={commentNameInputRef}
                 type="text"
@@ -1193,7 +1362,9 @@ export function VideoPreviewModal({
                 onChange={(e) => setCommentName(e.target.value)}
                 placeholder="Tên bạn"
                 aria-label="Tên bạn"
-                className="w-1/3 px-3 py-2 rounded-lg bg-night-surface border border-night-outline text-night-on-surface placeholder:text-night-on-surface-variant font-body text-[13px] focus:outline-none focus:border-night-secondary focus:ring-1 focus:ring-night-secondary"
+                className={`w-1/3 rounded-lg bg-night-surface border border-night-outline text-night-on-surface placeholder:text-night-on-surface-variant font-body focus:outline-none focus:border-night-secondary focus:ring-1 focus:ring-night-secondary ${
+                  isMobilePortrait ? 'px-4 py-3 text-[19px]' : 'px-3 py-2 text-[13px]'
+                }`}
               />
               <input
                 ref={commentTextInputRef}
@@ -1203,14 +1374,23 @@ export function VideoPreviewModal({
                 onChange={(e) => setCommentText(e.target.value)}
                 placeholder="Viết bình luận..."
                 aria-label="Viết bình luận"
-                className="flex-1 min-w-0 px-3 py-2 rounded-lg bg-night-surface border border-night-outline text-night-on-surface placeholder:text-night-on-surface-variant font-body text-[13px] focus:outline-none focus:border-night-secondary focus:ring-1 focus:ring-night-secondary"
+                className={`flex-1 min-w-0 rounded-lg bg-night-surface border border-night-outline text-night-on-surface placeholder:text-night-on-surface-variant font-body focus:outline-none focus:border-night-secondary focus:ring-1 focus:ring-night-secondary ${
+                  isMobilePortrait ? 'px-4 py-3 text-[19px]' : 'px-3 py-2 text-[13px]'
+                }`}
               />
               <button
                 type="submit"
                 aria-label="Gửi bình luận"
-                className="inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-lg bg-night-secondary text-night-on-secondary font-label text-label-sm hover:opacity-90 transition-opacity shrink-0 cursor-pointer"
+                className={`inline-flex items-center justify-center gap-1.5 rounded-lg bg-night-secondary text-night-on-secondary font-label hover:opacity-90 transition-opacity shrink-0 cursor-pointer ${
+                  isMobilePortrait ? 'px-5 py-3 text-[19px]' : 'px-3.5 py-2 text-label-sm'
+                }`}
               >
-                <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+                <span
+                  className={`material-symbols-outlined ${
+                    isMobilePortrait ? 'text-[20px]' : 'text-[15px]'
+                  }`}
+                  aria-hidden="true"
+                >
                   send
                 </span>
                 <span>Gửi</span>

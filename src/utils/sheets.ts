@@ -50,7 +50,7 @@ async function fetchSheetRowsViaFetch(sheetParam: string): Promise<SheetFetchRes
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 10000);
   try {
-    const url = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:json&${sheetParam}&_=${Date.now()}`;
+    const url = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:json&headers=1&${sheetParam}&_=${Date.now()}`;
     const res = await fetch(url, {
       method: 'GET',
       mode: 'cors',
@@ -126,7 +126,7 @@ function fetchSheetRowsViaJsonp(sheetParam: string): Promise<SheetFetchResult> {
 
     script.src = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=${encodeURIComponent(
       `out:json;responseHandler:${cbName}`
-    )}&${sheetParam}&_=${Date.now()}`;
+    )}&headers=1&${sheetParam}&_=${Date.now()}`;
 
     document.head.appendChild(script);
   });
