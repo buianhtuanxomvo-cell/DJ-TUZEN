@@ -1,0 +1,2170 @@
+<!DOCTYPE html><html lang="vi" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DJ TUZEN — Nightlife Edition (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'night-surface': '#0B0D14',
+            'night-surface-low': '#121521',
+            'night-surface-container': '#181C2B',
+            'night-surface-high': '#21263A',
+            'night-on-surface': '#F4F6FB',
+            'night-on-surface-variant': '#A5AECC',
+            'night-outline': '#323A56',
+            'night-primary': '#D91B52',
+            'night-primary-bright': '#FF4D79',
+            'night-on-primary': '#FFFFFF',
+            'night-secondary': '#00D2FF',
+            'night-on-secondary': '#051622',
+            'night-amber': '#FFB800',
+            'night-on-amber': '#1A1100',
+          },
+          fontFamily: {
+            'display': ['"Chakra Petch"', 'sans-serif'],
+            'headline': ['"Chakra Petch"', 'sans-serif'],
+            'body': ['"Be Vietnam Pro"', 'sans-serif'],
+            'label': ['"Be Vietnam Pro"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['54px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['17px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+            'mono-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '12px',
+            'md': '16px',
+            'lg': '20px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '56px',
+            'page-margin': '28px',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&amp;family=Chakra+Petch:wght@600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes stageFlash {
+      0%, 100% { opacity: 0.20; transform: scale(0.96); }
+      35% { opacity: 0.92; transform: scale(1.10); }
+      65% { opacity: 0.30; transform: scale(1.0); }
+      82% { opacity: 0.85; transform: scale(1.06); }
+    }
+    .animate-stage-flash-1 {
+      animation: stageFlash 1.5s ease-in-out infinite;
+    }
+    .animate-stage-flash-2 {
+      animation: stageFlash 1.8s ease-in-out 0.45s infinite;
+    }
+    .animate-stage-flash-3 {
+      animation: stageFlash 2.1s ease-in-out 0.9s infinite;
+    }
+    .comment-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: #5C6890 rgba(255, 255, 255, 0.04);
+    }
+    .comment-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .comment-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 9999px;
+    }
+    .comment-scroll::-webkit-scrollbar-thumb {
+      background-color: #5C6890;
+      border-radius: 9999px;
+    }
+    .comment-scroll::-webkit-scrollbar-thumb:hover {
+      background-color: #00D2FF;
+    }
+  </style>
+</head>
+<body class="bg-night-surface text-night-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Sticky Club Header -->
+    <header class="sticky top-0 z-40 bg-night-surface-low border-b border-night-outline">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <a href="#" class="flex items-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrASBMhadVI1szf8njCsyU6n2U3j8eTz0Ss2G1bsLjWIG3sHWOrXl5RSV1ILFX2may5AWT1rdcoP9tBiQz-s9vbTpQySUaF_Wnc4degKl-_vJiXZM2QziGIzRFS5-1ct5KFkRrfjMk1UqKZfmF9P1Afjtgd4JEDTgwDXoKOy6DlxkWVAkd5jq9PIXf3e4SviHPbc95gEeVz6Q5VraXQIpkEC3EgtNM0rQw9sQGQsutsFA_FZq67IHNcBKrE" alt="DJ TUZEN Logo" class="w-36 h-10 object-cover object-center" data-stitch-original-src="8966db351583b23d===../../uploads/1787839374514-ab8fdd.png">
+          </a>
+          
+        </div>
+
+        <nav aria-label="Điều hướng chính" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#dich-vu" class="font-label text-label-lg text-night-on-surface-variant hover:text-night-secondary transition-colors" data-design-text-token="label-lg">Dịch vụ &amp; Thiết bị</a>
+          <a href="#highlight" class="font-label text-label-lg text-night-on-surface-variant hover:text-night-secondary transition-colors" data-design-text-token="label-lg">Video Highlight</a>
+          <a href="#lich-trinh" class="font-label text-label-lg text-night-on-surface-variant hover:text-night-secondary transition-colors" data-design-text-token="label-lg">Lịch diễn &amp; Thuê</a>
+          <a href="#gioi-thieu" class="font-label text-label-lg text-night-on-surface-variant hover:text-night-secondary transition-colors" data-design-text-token="label-lg">Giới thiệu</a>
+        </nav>
+
+        <a href="#dat-lich" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-night-primary text-night-on-primary font-label text-label-lg shadow-[0_0_20px_-4px_rgba(217,27,82,0.65)] hover:opacity-90 transition-opacity">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">event_available</span>
+          <span data-design-text-token="label-lg">Đặt lịch ngay</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-section pb-section">
+
+      <!-- Full-Bleed Immersive Nightlife Stage Hero -->
+      <section class="relative bg-night-surface-low border-b border-night-outline overflow-hidden">
+        <!-- Blurred Flashing Club Stage-Light & Laser Video-Like Backdrop -->
+        <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBpxQb7sF83HG9OMM9H_Ic-NS8izneJBDoXDNfRC8VN9HsgKOPPamSghmAXvJW8K2Z8SqJJfQemhFShARojmz0yRGn48RdaNLJwQ2buWyc-yDCEv4WrzNERPE1in87K1gnVop2IXYlfFjlsLu4zSXdoSHC3hCxMFaIL1vZWP9I3NBjJSYry6QoiW4TIkmrQrDcqMnrazAba4YUDJZf5tsI09kFWilOi4C5zDyD2zOfGkXKdhc921OOKCktjow" alt class="w-full h-full object-cover opacity-15 blur-md scale-105" data-stitch-original-src="464f0fd25d31648c===../../images/highlight_club_set.jpg">
+          <div class="absolute inset-0 bg-gradient-to-r from-night-surface-low/95 via-night-surface-low/75 to-night-surface-low/85"></div>
+          <div class="absolute -top-24 -left-20 w-96 h-96 rounded-full bg-night-primary/25 blur-3xl animate-stage-flash-1"></div>
+          <div class="absolute -bottom-24 right-1/4 w-[28rem] h-[28rem] rounded-full bg-night-secondary/20 blur-3xl animate-stage-flash-2"></div>
+          <div class="absolute top-1/4 -right-16 w-80 h-80 rounded-full bg-night-amber/15 blur-3xl animate-stage-flash-3"></div>
+          <canvas id="hero-laser-canvas" class="absolute inset-0 w-full h-full blur-[3px] opacity-80" width="1281" height="597"></canvas>
+        </div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-page-margin py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg z-10">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="px-3 py-1 rounded-full bg-night-surface-container border border-night-outline font-mono text-mono-sm text-night-primary-bright uppercase" data-design-text-token="mono-sm">Vinahouse</span>
+              <span class="px-3 py-1 rounded-full bg-night-surface-container border border-night-outline font-mono text-mono-sm text-night-secondary uppercase" data-design-text-token="mono-sm">Houselak</span>
+              <span class="px-3 py-1 rounded-full bg-night-surface-container border border-night-outline font-mono text-mono-sm text-night-amber uppercase" data-design-text-token="mono-sm">vinapsy .v.v. </span>
+            </div>
+
+            <h1 class="font-display text-display-lg text-night-on-surface text-balance uppercase" data-design-text-token="display-lg">
+              DJ TUZEN </h1>
+
+            <p class="font-body text-body-lg text-night-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">với chất nhạc căng xung tươi và cuốn hút — sẵn sàng khuấy đảo mọi không khí tiệc tùng từ phút đầu tiên, giúp bạn và khách mời cháy hết mình trong một đêm tiệc bùng nổ.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <a href="#dat-lich" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3 rounded-full bg-night-primary text-night-on-primary font-label text-label-lg hover:opacity-90 transition-opacity">
+                <span data-design-text-token="label-lg">Đặt lịch DJ ngay</span>
+              </a>
+
+              <a href="#lich-trinh" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-night-secondary text-night-on-secondary font-label text-label-lg hover:opacity-90 transition-opacity">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">celebration</span>
+                <span data-design-text-token="label-lg">Xem lịch diễn</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="relative max-w-[460px] mx-auto rounded-xl overflow-hidden border border-night-outline bg-night-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCqBFyLf2rLBoaefMt3l7qQ5YQk9Yu1IE7Gz4-0G_ymKbi2ORcB6-M_fF6T-6IawNSHfV37d7OpY5w5DQpNOKSRRoFkvUsOHkLFggo79oi24zYt858J7XRqgAGfOGgqgnWMsrtt0ixBLQc7ty4V00gTTJHPY_cQfCdz8uFNW-PwCFx07d1mM36FbOrdyAZ7B339oVq-tfTTJ_-bLUPynXH1E7v1_VM2Lz_FeyMbcYY679dOrBK-feEdFMo" alt="Poster DJ TUZEN bên bàn Pioneer DJ" class="w-full aspect-square object-cover object-top" data-stitch-original-src="f1907f020d4a2700===/uploads/1000036319-7f3042.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-night-surface via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-gutter-md bg-night-surface-low/90 border border-night-outline rounded-md px-gutter-md py-3">
+                <div class="flex flex-col">
+                  <span class="font-mono text-mono-sm text-night-secondary uppercase" data-design-text-token="mono-sm">Booking DJ &amp; Thiết Bị</span>
+                  <span class="font-title text-title-md text-night-on-surface" data-design-text-token="title-md">Căng - Xung - Tươi</span>
+                </div>
+                <span id="hero-show-count" class="px-3 py-1 rounded-full bg-night-primary text-night-on-primary font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">4+ SHOWS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Club Spec Ticker Strip -->
+        <div class="relative z-10 border-t border-night-outline bg-night-surface">
+          <div class="max-w-6xl mx-auto px-page-margin py-gutter-md grid grid-cols-2 md:grid-cols-4 gap-gutter-lg">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-night-primary-bright" aria-hidden="true">nightlife</span>
+              <div class="flex flex-col">
+                <span id="ticker-show-count" class="font-mono text-mono-md text-night-on-surface tabular-nums" data-design-text-token="mono-md">4+ Show</span>
+                <span class="font-body text-body-md text-night-on-surface-variant" data-design-text-token="body-md">Club, Wedding, VIP</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-night-secondary" aria-hidden="true">graphic_eq</span>
+              <div class="flex flex-col">
+                <span class="font-mono text-mono-md text-night-on-surface tabular-nums" data-design-text-token="mono-md">135–145 BPM</span>
+                <span class="font-body text-body-md text-night-on-surface-variant" data-design-text-token="body-md">Vinahouse &amp; Houselak</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-night-amber" aria-hidden="true">flare</span>
+              <div class="flex flex-col">
+                <span class="font-mono text-mono-md text-night-on-surface tabular-nums" data-design-text-token="mono-md">Súng khói LED</span>
+                <span class="font-body text-body-md text-night-on-surface-variant" data-design-text-token="body-md">Khói dày đẹp</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-night-secondary" aria-hidden="true">support_agent</span>
+              <div class="flex flex-col">
+                <span class="font-mono text-mono-md text-night-on-surface tabular-nums" data-design-text-token="mono-md">0969 113 083</span>
+                <span class="font-body text-body-md text-night-on-surface-variant" data-design-text-token="body-md">giữ lịch 24/7</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Video Highlight Cinema Strip -->
+      <section id="highlight" class="max-w-6xl mx-auto w-full px-page-margin flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg text-night-on-surface uppercase" data-design-text-token="headline-lg">
+              VIDEO HIGHLIGHT </h2>
+            <p class="font-body text-body-md text-night-on-surface-variant" data-design-text-token="body-md">
+              Không khí thực tế tại các đêm diễn của DJ TUZEN.
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <button type="button" onclick="openAllVideosModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-night-surface-container border border-night-outline font-mono text-mono-sm text-night-secondary uppercase hover:border-night-secondary hover:bg-night-surface-high transition-colors cursor-pointer" data-design-text-token="mono-sm">
+              <span>Xem tất cả -&gt;</span>
+            </button>
+            <div class="flex items-center gap-2">
+              <button type="button" id="highlight-prev" onclick="scrollHighlightCarousel(-1)" aria-label="Video trước" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-night-surface-container border border-night-outline text-night-on-surface hover:border-night-secondary hover:text-night-secondary transition-all duration-200 disabled:opacity-35 disabled:pointer-events-none" disabled>
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+              </button>
+              <button type="button" id="highlight-next" onclick="scrollHighlightCarousel(1)" aria-label="Video tiếp theo" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-night-surface-container border border-night-outline text-night-on-surface hover:border-night-secondary hover:text-night-secondary transition-all duration-200 disabled:opacity-35 disabled:pointer-events-none" disabled>
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div id="highlight-fade-left" class="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-night-surface to-transparent z-10 opacity-0 transition-opacity duration-300" style="opacity: 0;"></div>
+          <div id="highlight-fade-right" class="pointer-events-none absolute inset-y-0 right-0 w-14 bg-gradient-to-l from-night-surface to-transparent z-10 opacity-100 transition-opacity duration-300" style="opacity: 0;"></div>
+
+          <div id="highlight-carousel" class="flex gap-gutter-lg overflow-x-auto overscroll-x-contain pb-3 comment-scroll cursor-grab active:cursor-grabbing"><div data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group snap-start shrink-0 w-[82%] sm:w-[44%] lg:w-[calc(40%-19px)] bg-night-surface-container border border-night-outline rounded-lg overflow-hidden flex flex-col justify-between hover:border-night-primary-bright hover:shadow-[0_14px_30px_-12px_rgba(217,27,82,0.45)] hover:-translate-y-1 transition-all duration-300 ease-out"><div role="button" tabindex="0" onclick="handleHighlightMediaClick(this, &#34;SÚNG KHÓI&#34;, &#34;súng khói cùng nhạc vinahouse cực xung&#34;, &#34;https://youtu.be/K87jWRFG7g0?si=DuB4vrEPmHdG7U-5&#34;, &#34;https://youtu.be/K87jWRFG7g0?si=DuB4vrEPmHdG7U-5&#34;)" class="relative h-60 overflow-hidden cursor-pointer" data-inline-playing="true"><iframe src="https://www.youtube.com/embed/K87jWRFG7g0?autoplay=1&amp;rel=0&amp;playsinline=1&amp;enablejsapi=1&amp;mute=0" title="SÚNG KHÓI" class="w-full h-full border-0 bg-black" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div role="button" tabindex="0" onclick="openVideoModal(&#34;SÚNG KHÓI&#34;, &#34;súng khói cùng nhạc vinahouse cực xung&#34;, &#34;https://youtu.be/K87jWRFG7g0?si=DuB4vrEPmHdG7U-5&#34;, &#34;https://youtu.be/K87jWRFG7g0?si=DuB4vrEPmHdG7U-5&#34;)" class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between cursor-pointer"><div class="flex flex-col gap-gutter-xs"><h3 class="font-title text-title-lg text-night-on-surface" data-design-text-token="title-lg">SÚNG KHÓI</h3><p class="font-body text-body-md text-night-on-surface-variant text-pretty" data-design-text-token="body-md">súng khói cùng nhạc vinahouse cực xung</p></div><div class="pt-3 border-t border-night-outline/70 flex items-center justify-between gap-gutter-sm"><span class="inline-flex items-center gap-1.5 font-mono text-mono-sm text-night-on-surface-variant tabular-nums" data-design-text-token="mono-sm"><span class="material-symbols-outlined text-[16px] text-night-secondary" aria-hidden="true">visibility</span><span><span data-video-view-key="https://youtu.be/K87jWRFG7g0?si=DuB4vrEPmHdG7U-5" data-base-views="0">0</span> lượt xem</span></span><button type="button" data-video-like-key="https://youtu.be/K87jWRFG7g0?si=DuB4vrEPmHdG7U-5" data-base-likes="0" onclick="event.stopPropagation(); toggleVideoLike(this)" aria-pressed="false" aria-label="Thả tim video" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-night-surface-low border border-night-outline text-night-on-surface-variant hover:border-night-primary-bright hover:text-night-primary-bright transition-colors font-mono text-mono-sm tabular-nums"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">favorite</span><span class="video-like-count">0</span></button></div></div></div><div data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group snap-start shrink-0 w-[82%] sm:w-[44%] lg:w-[calc(40%-19px)] bg-night-surface-container border border-night-outline rounded-lg overflow-hidden flex flex-col justify-between hover:border-night-secondary hover:shadow-[0_14px_30px_-12px_rgba(0,210,255,0.40)] hover:-translate-y-1 transition-all duration-300 ease-out"><div role="button" tabindex="0" onclick="handleHighlightMediaClick(this, &#34;DJ TUZEN x MC Sơn Ca&#34;, &#34;Vinahouse Căng xung Tươi&#34;, &#34;https://youtu.be/1CmCQusDv0c?si=unrRIXNsDBTbxA6A&#34;, &#34;https://youtu.be/1CmCQusDv0c?si=unrRIXNsDBTbxA6A&#34;)" class="relative h-60 overflow-hidden cursor-pointer"><img src="https://img.youtube.com/vi/1CmCQusDv0c/hqdefault.jpg" alt="DJ TUZEN x MC Sơn Ca" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"><div class="absolute inset-0 bg-night-surface/45 group-hover:bg-night-surface/30 transition-colors duration-300 flex items-center justify-center"><span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-night-secondary text-night-on-secondary shadow-lg group-hover:scale-110 transition-transform duration-300 ease-out"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">play_arrow</span></span></div><span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-night-surface-low/90 border border-night-outline font-mono text-mono-sm text-night-secondary" data-design-text-token="mono-sm">LIVE SET</span><span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-night-surface-low/90 font-mono text-mono-sm text-night-on-surface tabular-nums" data-design-text-token="mono-sm">03:00</span></div><div role="button" tabindex="0" onclick="openVideoModal(&#34;DJ TUZEN x MC Sơn Ca&#34;, &#34;Vinahouse Căng xung Tươi&#34;, &#34;https://youtu.be/1CmCQusDv0c?si=unrRIXNsDBTbxA6A&#34;, &#34;https://youtu.be/1CmCQusDv0c?si=unrRIXNsDBTbxA6A&#34;)" class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between cursor-pointer"><div class="flex flex-col gap-gutter-xs"><h3 class="font-title text-title-lg text-night-on-surface" data-design-text-token="title-lg">DJ TUZEN x MC Sơn Ca</h3><p class="font-body text-body-md text-night-on-surface-variant text-pretty" data-design-text-token="body-md">Vinahouse Căng xung Tươi</p></div><div class="pt-3 border-t border-night-outline/70 flex items-center justify-between gap-gutter-sm"><span class="inline-flex items-center gap-1.5 font-mono text-mono-sm text-night-on-surface-variant tabular-nums" data-design-text-token="mono-sm"><span class="material-symbols-outlined text-[16px] text-night-secondary" aria-hidden="true">visibility</span><span><span data-video-view-key="https://youtu.be/1CmCQusDv0c?si=unrRIXNsDBTbxA6A" data-base-views="0">0</span> lượt xem</span></span><button type="button" data-video-like-key="https://youtu.be/1CmCQusDv0c?si=unrRIXNsDBTbxA6A" data-base-likes="0" onclick="event.stopPropagation(); toggleVideoLike(this)" aria-pressed="false" aria-label="Thả tim video" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-night-surface-low border border-night-outline text-night-on-surface-variant hover:border-night-primary-bright hover:text-night-primary-bright transition-colors font-mono text-mono-sm tabular-nums"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">favorite</span><span class="video-like-count">0</span></button></div></div></div></div>
+        </div>
+
+        <div id="highlight-dots" class="flex items-center justify-center gap-2" aria-label="Chọn trang video highlight"><button type="button" onclick="goToHighlightSlide(0)" aria-label="Video 1" class="h-2 w-7 rounded-full bg-night-secondary transition-all duration-300"></button><button type="button" onclick="goToHighlightSlide(1)" aria-label="Video 2" class="h-2 w-2 rounded-full bg-night-outline hover:bg-night-on-surface-variant transition-all duration-300"></button></div>
+      </section>
+
+      <!-- Interactive Nightlife Schedule -->
+      <section id="lich-trinh" class="max-w-6xl mx-auto w-full px-page-margin flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-night-secondary uppercase" data-design-text-token="mono-sm"><br></span>
+          <h2 class="font-headline text-headline-lg text-night-on-surface uppercase" data-design-text-token="headline-lg">
+            LỊCH DIỄN &amp; THUÊ</h2>
+        </div>
+
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-md">
+          <div role="tablist" aria-label="Lịch hoạt động DJ TUZEN" class="inline-flex flex-wrap items-center gap-gutter-sm p-1.5 rounded-full bg-night-surface-container border border-night-outline w-fit">
+            <button role="tab" id="tab-shows" aria-selected="true" aria-controls="panel-shows" tabindex="0" onclick="switchScheduleTab(&#39;shows&#39;)" class="px-gutter-lg py-2.5 rounded-full bg-night-primary text-night-on-primary font-label text-label-lg transition-colors">
+              <span data-design-text-token="label-lg">Lịch diễn DJ sắp tới</span>
+            </button>
+            <button role="tab" id="tab-rental" aria-selected="false" aria-controls="panel-rental" tabindex="-1" onclick="switchScheduleTab(&#39;rental&#39;)" class="px-gutter-lg py-2.5 rounded-full text-night-on-surface-variant font-label text-label-lg hover:text-night-on-surface transition-colors">
+              <span data-design-text-token="label-lg">Lịch cho thuê súng khói &amp; bàn DJ</span>
+            </button>
+          </div>
+
+          <div role="tabpanel" id="panel-shows" aria-labelledby="tab-shows" tabindex="0">
+            <div id="shows-scroll-box" data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto max-h-[364px] overflow-y-auto overscroll-contain scroll-smooth comment-scroll bg-night-surface-container border border-night-outline rounded-lg px-gutter-sm pb-gutter-sm">
+              <table class="w-full table-fixed text-left border-collapse">
+                <thead class="sticky top-0 z-10 bg-night-surface-container/95 backdrop-blur-sm">
+                  <tr class="border-b border-night-outline">
+                    <th scope="col" class="w-[22%] py-3.5 px-4 font-label text-label-sm text-night-on-surface-variant uppercase"><span data-design-text-token="label-sm">Ngày / Buổi</span></th>
+                    <th scope="col" class="w-[20%] py-3.5 px-4 font-label text-label-sm text-night-on-surface-variant uppercase"><span data-design-text-token="label-sm">Sự kiện</span></th>
+                    <th scope="col" class="w-[40%] py-3.5 px-4 font-label text-label-sm text-night-on-surface-variant uppercase"><span data-design-text-token="label-sm">Địa điểm</span></th>
+                    <th scope="col" class="w-[18%] py-3.5 px-4 font-label text-label-sm text-night-on-surface-variant uppercase"><span data-design-text-token="label-sm">Trạng thái</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-night-outline"><tr class="hover:bg-night-surface-high transition-colors opacity-75"><td class="py-4 px-4 font-mono text-mono-md tabular-nums text-night-on-surface-variant"><span data-design-text-token="mono-md">05/12/2026 · Sáng</span></td><td class="py-4 px-4 font-body text-body-md text-night-on-surface-variant"><span data-design-text-token="body-md">Sự Kiện</span></td><td class="py-4 px-4 font-body text-body-md text-night-on-surface-variant"><span data-design-text-token="body-md">Hà Đông - Hà Nội</span></td><td class="py-4 px-4"><span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-label text-label-sm" data-design-text-token="label-sm"><svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Đã diễn</span></td></tr><tr class="hover:bg-night-surface-high transition-colors"><td class="py-4 px-4 font-mono text-mono-md tabular-nums text-night-on-surface"><span data-design-text-token="mono-md">06/12/2026 · chiều</span></td><td class="py-4 px-4 font-body text-body-md text-night-on-surface"><span data-design-text-token="body-md">Sinh Nhật</span></td><td class="py-4 px-4 font-body text-body-md text-night-on-surface-variant"><span data-design-text-token="body-md">Tam nông - Phú Thọ</span></td><td class="py-4 px-4"><span class="inline-flex items-center px-3 py-1 rounded-full bg-night-surface-high text-night-on-surface font-label text-label-sm border border-night-outline" data-design-text-token="label-sm">Đã chốt lịch</span></td></tr><tr class="hover:bg-night-surface-high transition-colors"><td class="py-4 px-4 font-mono text-mono-md tabular-nums text-night-on-surface"><span data-design-text-token="mono-md">25/12/2026 · Tối</span></td><td class="py-4 px-4 font-body text-body-md text-night-on-surface"><span data-design-text-token="body-md">Đám Cưới</span></td><td class="py-4 px-4 font-body text-body-md text-night-on-surface-variant"><span data-design-text-token="body-md">Thôn Vọ - Dũng Tiến - Phú Thọ</span></td><td class="py-4 px-4"><span class="inline-flex items-center px-3 py-1 rounded-full bg-night-surface-high text-night-on-surface font-label text-label-sm border border-night-outline" data-design-text-token="label-sm">Đã chốt lịch</span></td></tr><tr class="hover:bg-night-surface-high transition-colors"><td class="py-4 px-4 font-mono text-mono-md tabular-nums text-night-on-surface"><span data-design-text-token="mono-md">26/12/2026 · Tối</span></td><td class="py-4 px-4 font-body text-body-md text-night-on-surface"><span data-design-text-token="body-md">Đám Cưới</span></td><td class="py-4 px-4 font-body text-body-md text-night-on-surface-variant"><span data-design-text-token="body-md">Hợp Kim - Phú Thọ</span></td><td class="py-4 px-4"><span class="inline-flex items-center px-3 py-1 rounded-full bg-night-surface-high text-night-on-surface font-label text-label-sm border border-night-outline" data-design-text-token="label-sm">Đã chốt lịch</span></td></tr></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="panel-rental" aria-labelledby="tab-rental" tabindex="0" hidden>
+            <div id="rental-scroll-box" data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto max-h-[364px] overflow-y-auto overscroll-contain scroll-smooth comment-scroll bg-night-surface-container border border-night-outline rounded-lg px-gutter-sm pb-gutter-sm">
+              <table class="w-full text-left border-collapse">
+                <thead class="sticky top-0 z-10 bg-night-surface-container/95 backdrop-blur-sm">
+                  <tr class="border-b border-night-outline">
+                    <th scope="col" class="py-3.5 px-4 font-label text-label-sm text-night-on-surface-variant uppercase"><span data-design-text-token="label-sm">Ngày</span></th>
+                    <th scope="col" class="py-3.5 px-4 font-label text-label-sm text-night-on-surface-variant uppercase"><span data-design-text-token="label-sm">Thiết bị cho thuê</span></th>
+                    <th scope="col" class="py-3.5 px-4 font-label text-label-sm text-night-on-surface-variant uppercase"><span data-design-text-token="label-sm">Trạng thái</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-night-outline"><tr class="hover:bg-night-surface-high transition-colors opacity-75"><td class="py-4 px-4 font-mono text-mono-md tabular-nums text-night-on-surface-variant"><span data-design-text-token="mono-md">12/10/2026</span></td><td class="py-4 px-4 font-body text-body-md text-night-on-surface-variant"><span data-design-text-token="body-md">Súng Khói + Bàn DJ RX2</span></td><td class="py-4 px-4"><span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-label text-label-sm" data-design-text-token="label-sm"><svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Đã hoàn thành</span></td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Equipment Showcase: Súng khói & Bàn XDJ-RX2 -->
+      <section id="dich-vu" class="max-w-6xl mx-auto w-full px-page-margin flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-night-secondary uppercase" data-design-text-token="mono-sm"><br></span>
+          <h2 class="font-headline text-headline-lg text-night-on-surface uppercase" data-design-text-token="headline-lg">THUÊ BÀN DJ &amp; SÚNG KHÓI LED<br></h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Card 1: Súng khói LED CO2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-night-surface-container border border-night-outline rounded-lg overflow-hidden flex flex-col justify-between">
+            <div class="flex flex-col">
+              <div class="relative h-60">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCLNhbb3CpTrYAKOFr6QCjKR4Mvqlno-hCVt2I1mjVlO_md4W6VPmU0s8Q_dN4Vmme4A7HpZRCDB8r3aasjlAovTxTLqTlF1EzfWgYpZySLRnxD7ocmu2i7sz35uoMHVRGOgnk5uUHOytay1gUOUaVyWsyzIVm-QmI-DLsXvRO5r9wAA3QZh5w0SfxyEkpfPvjF5_6y_1Gu_ae_O62B-Ja0lPk796E7e1mtQc0r8J2JwhulJOa65uJI_cA" alt="Súng khói LED CO2 phun lạnh sân khấu" class="w-full h-full object-cover" data-stitch-original-src="b901f5c78ca5ba57===/uploads/1000036509-89b0e9.jpg">
+                <div class="absolute inset-0 bg-gradient-to-t from-night-surface-container via-transparent to-transparent"></div>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-night-surface-low/90 border border-night-outline font-mono text-mono-sm text-night-secondary" data-design-text-token="mono-sm">HIỆU ỨNG SÂN KHẤU</span>
+                <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-night-surface-low/90 border border-night-outline font-mono text-mono-sm text-night-amber tabular-nums" data-design-text-token="mono-sm">Từ 500.000đ</span>
+              </div>
+
+              <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-headline-md text-night-on-surface" data-design-text-token="headline-md">Súng Khói LED Sân Khấu</h3>
+                  <p class="font-body text-body-md text-night-on-surface-variant" data-design-text-token="body-md">
+                    Tạo cột khói trắng xóa kết hợp ánh sáng LED đổi màu rực rỡ, khuấy động cao trào cho màn drop nhạc.</p>
+                </div>
+
+                <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-night-on-surface">
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-body-lg text-night-secondary" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Khói dày, tiết kiệm dầu</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-body-lg text-night-secondary" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Gói Thuê bao gồm: Súng khói, dây nguồn 5m, kèm 2 lít dầu khói</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <footer class="px-gutter-lg pb-gutter-lg">
+              <a href="#dat-lich" onclick="selectServiceOption(&#39;smoke-gun&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-night-secondary text-night-on-secondary font-label text-label-lg hover:opacity-90 transition-opacity">
+                <span data-design-text-token="label-lg">Đặt thuê súng khói</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Card 2: Bàn DJ Pioneer XDJ-RX2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-night-surface-container border border-night-outline rounded-lg overflow-hidden flex flex-col justify-between">
+            <div class="flex flex-col">
+              <div class="relative h-60">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBjfkhJKgnlcOJ9eZQ5bH5SeuI2pgQaIhUKYYRYXy0XOsb8bhu7HjjgQ7eiEuXpfD2juLCqCj7QR2EOeu7FXC1eLmU_UYn-_2n_yo3uknn5Ptz1a3FZMoe1xorVsMY36QdWDVz-XtZNRszy33tiiGOzilkUo678vHaB_hvwesdy2e9ZEgHpgLfRPzNeDWfNMNbKMRNXfMmDu-EKafI8dbNcnB3Yvq42ZMO1Cu9VAk0Nqs3nRC9lsEgHZg" alt="Bàn DJ Pioneer XDJ-RX2 chuyên nghiệp cho sự kiện" class="w-full h-full object-cover" data-stitch-original-src="c831ee9956661bab===/uploads/1000005654-c123d4.jpg">
+                <div class="absolute inset-0 bg-gradient-to-t from-night-surface-container via-transparent to-transparent"></div>
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-night-surface-low/90 border border-night-outline font-mono text-mono-sm text-night-primary-bright" data-design-text-token="mono-sm">Thiết bị DJ</span>
+                <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-night-surface-low/90 border border-night-outline font-mono text-mono-sm text-night-amber tabular-nums" data-design-text-token="mono-sm">Từ 800.000đ</span>
+              </div>
+
+              <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-headline-md text-night-on-surface" data-design-text-token="headline-md">Bàn DJ Pioneer XDJ-RX2</h3>
+                  <p class="font-body text-body-md text-night-on-surface-variant" data-design-text-token="body-md">
+                    Hệ thống bàn DJ hiện đại gọn gàng, xử lý âm thanh sắc nét, lý tưởng cho DJ biểu diễn tại tiệc cưới, sinh nhật và private party.
+                  </p>
+                </div>
+
+                <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-night-on-surface">
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-body-lg text-night-primary-bright" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Gọn nhẹ, dễ dàng sử dụng, đầy đủ chức năng</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-body-lg text-night-primary-bright" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="body-md">Gói thuê bao gồm: bàn XDJ  RX2, dây nguồn, dây âm thanh 10m</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <footer class="px-gutter-lg pb-gutter-lg">
+              <a href="#dat-lich" onclick="selectServiceOption(&#39;smoke-gun&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-night-primary text-night-on-primary font-label text-label-lg hover:opacity-90 transition-opacity">
+                <span data-design-text-token="label-lg">Đặt thuê bàn XDJ-RX2</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- EPK + Prominent Quick Booking Split Console -->
+      <section id="dat-lich" class="max-w-6xl mx-auto w-full px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Left Column: About DJ TUZEN + Compact Comment Tab -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <div id="gioi-thieu" class="bg-night-surface-container border border-night-outline rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-lg text-night-on-surface uppercase" data-design-text-token="headline-lg">
+                GIỚI THIỆU </h2>
+            </div>
+
+            <p class="font-body text-body-md text-night-on-surface-variant text-pretty" data-design-text-token="body-md">Đây là trang web booking online của DJ TUZEN. Giúp mọi người có thể check Profile dễ dàng, xem lịch diễn và đặt lịch diễn ngay trong trang web</p>
+
+            <dl class="flex flex-col gap-gutter-sm divide-y divide-night-outline">
+              <div class="pt-gutter-xs flex items-center justify-between gap-gutter-md">
+                <dt class="font-body text-body-md text-night-on-surface-variant" data-design-text-token="body-md">Bàn DJ lưu diễn</dt>
+                <dd class="font-mono text-mono-sm text-night-on-surface" data-design-text-token="mono-sm">Pioneer XDJ-RX2</dd>
+              </div>
+              <div class="pt-gutter-sm flex items-center justify-between gap-gutter-md">
+                <dt class="font-body text-body-md text-night-on-surface-variant" data-design-text-token="body-md">Hiệu ứng sân khấu</dt>
+                <dd class="font-mono text-mono-sm text-night-secondary" data-design-text-token="mono-sm">Súng khói LED</dd>
+              </div>
+              <div class="pt-gutter-sm flex items-center justify-between gap-gutter-md">
+                <dt class="font-body text-body-md text-night-on-surface-variant" data-design-text-token="body-md">Khu vực</dt>
+                <dd class="font-mono text-mono-sm text-night-on-surface" data-design-text-token="mono-sm">Toàn quốc</dd>
+              </div>
+              <div class="pt-gutter-sm flex items-center justify-between gap-gutter-md">
+                <dt class="font-body text-body-md text-night-on-surface-variant" data-design-text-token="body-md">Zalo Booking</dt>
+                <dd class="font-mono text-mono-sm text-night-amber tabular-nums" data-design-text-token="mono-sm">0969 113 083</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Compact Comment Box under Giới thiệu -->
+          <div id="binh-luan-nhanh" class="bg-night-surface-container border border-night-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-night-secondary" aria-hidden="true">chat_bubble</span>
+                <h3 class="font-headline text-title-lg text-night-on-surface uppercase" data-design-text-token="title-lg">NHẬN XÉT NHANH</h3>
+              </div>
+              <span id="intro-comment-count" class="font-mono text-mono-sm text-night-secondary tabular-nums" data-design-text-token="mono-sm">0 BÌNH LUẬN</span>
+            </div>
+
+            <div class="relative">
+              <div id="intro-scroll-fade-top" class="pointer-events-none absolute inset-x-0 top-0 h-6 bg-gradient-to-b from-night-surface-container to-transparent z-10 opacity-0 transition-opacity duration-200" style="opacity: 0;"></div>
+              <div id="intro-comment-list" class="flex flex-col gap-gutter-sm max-h-[214px] overflow-y-auto overscroll-contain scroll-smooth snap-y snap-proximity pr-2 pb-4 comment-scroll"><p class="py-6 text-center font-body text-[13px] text-night-on-surface-variant">Chưa có nhận xét nào. Hãy là người đầu tiên chia sẻ cảm nhận!</p></div>
+              <div id="intro-scroll-fade-bottom" class="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-night-surface-container via-night-surface-container/80 to-transparent z-10 flex items-end justify-center pb-0.5 transition-opacity duration-200" style="opacity: 0;">
+                <span class="inline-flex items-center gap-1 font-mono text-[10px] text-night-secondary/90 uppercase tracking-wider">
+                  <span class="material-symbols-outlined text-[12px]" aria-hidden="true">keyboard_arrow_down</span>
+                  Vuốt để xem thêm
+                </span>
+              </div>
+            </div>
+
+            <form onsubmit="submitIntroComment(event)" class="flex flex-col gap-2 pt-1 border-t border-night-outline">
+              <div class="flex items-center gap-2">
+                <input id="intro-comment-name" type="text" required placeholder="Tên bạn" class="w-1/3 px-3 py-2 rounded-lg bg-night-surface-low border border-night-outline text-night-on-surface placeholder:text-night-on-surface-variant font-body text-[13px] focus:border-night-secondary focus:ring-1 focus:ring-night-secondary">
+                <input id="intro-comment-text" type="text" required placeholder="Viết nhận xét hoặc góp ý nhanh..." class="flex-1 px-3 py-2 rounded-lg bg-night-surface-low border border-night-outline text-night-on-surface placeholder:text-night-on-surface-variant font-body text-[13px] focus:border-night-secondary focus:ring-1 focus:ring-night-secondary">
+                <button type="submit" aria-label="Gửi nhận xét" class="inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-lg bg-night-secondary text-night-on-secondary font-label text-label-sm hover:opacity-90 transition-opacity shrink-0">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">send</span>
+                  <span>Gửi</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right: Prominent Booking Console Form -->
+        <div class="lg:col-span-7 bg-gradient-to-br from-night-surface-container via-night-surface-container to-night-primary/10 border-2 border-night-primary-bright/70 rounded-xl p-gutter-xl flex flex-col gap-gutter-lg shadow-[0_0_48px_-12px_rgba(217,27,82,0.55)]">
+          <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-night-primary text-night-on-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_available</span>
+                </span>
+                <h2 class="font-headline text-headline-lg text-night-on-surface uppercase" data-design-text-token="headline-lg">
+                  ĐẶT LỊCH</h2>
+              </div>
+              <p class="font-body text-body-md text-night-on-surface-variant" data-design-text-token="body-md">Chúng tôi sẽ xác nhận lại lịch trong 30 phút.
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-night-primary/20 border border-night-primary-bright font-mono text-mono-sm text-night-primary-bright uppercase" data-design-text-token="mono-sm">
+              <span class="w-2 h-2 rounded-full bg-night-primary-bright"></span>
+              BOOKING NHANH · 24/7
+            </span>
+          </div>
+
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="flex flex-col gap-gutter-md">
+            <div role="tablist" aria-label="Loại sự kiện" class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-night-surface border border-night-outline w-full">
+              <button type="button" role="tab" id="event-wedding" aria-selected="true" onclick="selectEventType(&#39;wedding&#39;, &#39;Tiệc cưới&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-xl bg-night-primary text-night-on-primary font-label text-label-lg shadow-md transition-all">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">favorite</span>
+                <span data-design-text-token="label-lg">Tiệc cưới</span>
+              </button>
+              <button type="button" role="tab" id="event-birthday" aria-selected="false" onclick="selectEventType(&#39;birthday&#39;, &#39;Sinh nhật&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-xl text-night-on-surface-variant font-label text-label-lg hover:text-night-on-surface hover:bg-night-surface-high/60 transition-all">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">cake</span>
+                <span data-design-text-token="label-lg">Sinh nhật</span>
+              </button>
+              <button type="button" role="tab" id="event-club" aria-selected="false" onclick="selectEventType(&#39;club&#39;, &#39;Club / Sự kiện&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-xl text-night-on-surface-variant font-label text-label-lg hover:text-night-on-surface hover:bg-night-surface-high/60 transition-all">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">nightlife</span>
+                <span data-design-text-token="label-lg">Club / Sự kiện</span>
+              </button>
+            </div>
+          </div>
+
+          <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="flex flex-col gap-gutter-md" novalidate>
+            <input type="hidden" id="selected-event-type" value="Tiệc cưới">
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+              <label class="flex items-center gap-gutter-sm p-gutter-md rounded-lg bg-night-surface border border-night-outline hover:border-night-primary-bright/60 cursor-pointer transition-colors">
+                <input id="svc-dj" type="checkbox" checked onchange="handleServiceSelectionChange(&#39;dj&#39;)" class="rounded bg-night-surface text-night-primary focus:ring-night-primary shrink-0">
+                <span class="flex flex-col gap-0.5">
+                  <span class="font-body text-body-md text-night-on-surface" data-design-text-token="body-md">Booking DJ</span>
+                  <span class="font-body text-[11px] leading-tight text-night-on-surface-variant/80">Tặng MC Hype và  Súng khói</span>
+                </span>
+              </label>
+              <label class="flex items-center gap-gutter-sm p-gutter-md rounded-lg bg-night-surface border border-night-outline hover:border-night-secondary/60 cursor-pointer transition-colors">
+                <input id="svc-smoke" type="checkbox" onchange="handleServiceSelectionChange(&#39;smoke&#39;)" class="rounded bg-night-surface text-night-primary focus:ring-night-primary">
+                <span class="font-body text-body-md text-night-on-surface" data-design-text-token="body-md">Súng khói </span>
+              </label>
+              <label class="flex items-center gap-gutter-sm p-gutter-md rounded-lg bg-night-surface border border-night-outline hover:border-night-secondary/60 cursor-pointer transition-colors">
+                <input id="svc-deck" type="checkbox" onchange="handleServiceSelectionChange(&#39;deck&#39;)" class="rounded bg-night-surface text-night-primary focus:ring-night-primary">
+                <span class="font-body text-body-md text-night-on-surface" data-design-text-token="body-md">Bàn DJ Pioneer</span>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-night-on-surface" data-design-text-token="label-lg">Họ tên / Đơn vị</span>
+                <input id="booking-name" type="text" required placeholder="Ví dụ: Anh Khoa — Tiệc cưới Hòa Bình" class="w-full px-4 py-3 rounded-lg bg-night-surface border border-night-outline text-night-on-surface placeholder:text-night-on-surface-variant font-body text-body-md focus:border-night-secondary focus:ring-1 focus:ring-night-secondary">
+              </label>
+
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-night-on-surface" data-design-text-token="label-lg">Số điện thoại / Zalo</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3.5 text-night-on-surface-variant" aria-hidden="true">call</span>
+                  <input id="booking-phone" type="tel" required placeholder="090x xxx xxx" inputmode="numeric" class="w-full pl-11 pr-4 py-3 rounded-lg bg-night-surface border border-night-outline text-night-on-surface placeholder:text-night-on-surface-variant font-mono text-mono-md focus:border-night-secondary focus:ring-1 focus:ring-night-secondary">
+                </div>
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-night-on-surface" data-design-text-token="label-lg">Ngày sự kiện</span>
+                <input id="booking-date" type="date" required value="2026-12-13" class="w-full px-4 py-3 rounded-lg bg-night-surface border border-night-outline text-night-on-surface font-mono text-mono-md focus:border-night-secondary focus:ring-1 focus:ring-night-secondary">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-night-on-surface" data-design-text-token="label-lg">Địa điểm</span>
+                <input id="booking-location" type="text" required placeholder="Dũng Tiến - Phú Thọ" class="w-full px-4 py-3 rounded-lg bg-night-surface border border-night-outline text-night-on-surface placeholder:text-night-on-surface-variant font-body text-body-md focus:border-night-secondary focus:ring-1 focus:ring-night-secondary">
+              </label>
+            </div>
+
+            <div class="pt-gutter-xs">
+              <button id="booking-submit-btn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-night-primary text-night-on-primary font-label text-label-lg shadow-[0_0_24px_-4px_rgba(217,27,82,0.65)] hover:opacity-90 transition-opacity opacity-60">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">send</span>
+                <span data-design-text-token="label-lg">Gửi yêu cầu giữ lịch ngay</span>
+              </button>
+            </div>
+
+            <div id="booking-error" class="hidden p-gutter-md rounded-lg bg-night-primary/15 border border-night-primary-bright text-night-primary-bright font-body text-body-md" role="alert"></div>
+
+            <div id="booking-success" class="hidden p-gutter-md rounded-lg bg-night-secondary text-night-on-secondary font-body text-body-md" role="status">
+              Đã ghi nhận yêu cầu giữ lịch! Đội ngũ DJ TUZEN sẽ liên hệ xác nhận qua Zalo trong ít phút.
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-night-surface-low border-t border-night-outline py-gutter-xl">
+      <div class="max-w-6xl mx-auto px-page-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-headline text-headline-md text-night-on-surface" data-design-text-token="headline-md">DJ TUZEN</span>
+          <span class="font-body text-body-md text-night-on-surface-variant" data-design-text-token="body-md">Booking DJ Sự Kiện · Cho Thuê Súng Khói LED &amp; Bàn XDJ-RX2</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-lg font-mono text-mono-sm text-night-on-surface-variant">
+          <span data-design-text-token="mono-sm">Zalo / Hotline: 0969 113 083</span>
+          <span data-design-text-token="mono-sm">booking@djtuzen.vn</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Video Preview Modal -->
+  <div id="video-modal" onclick="if (event.target === this) closeVideoModal()" class="hidden fixed inset-0 z-50 bg-night-surface/80 backdrop-blur-sm flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="modal-video-title">
+    <div class="bg-night-surface-container border border-night-outline rounded-xl max-w-2xl w-full p-gutter-lg flex flex-col gap-gutter-md shadow-2xl">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <h3 id="modal-video-title" class="font-title text-title-lg text-night-on-surface" data-design-text-token="title-lg">Video Highlight</h3>
+        <button type="button" onclick="closeVideoModal()" aria-label="Đóng video" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-night-surface-high text-night-on-surface hover:bg-night-primary hover:text-night-on-primary transition-colors">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div id="modal-video-embed-wrap" class="hidden w-full aspect-video rounded-md overflow-hidden bg-night-surface-low border border-night-outline">
+        <iframe id="modal-video-iframe" class="w-full h-full border-0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+      </div>
+      <div id="modal-video-file-wrap" class="hidden w-full aspect-video rounded-md overflow-hidden bg-night-surface-low border border-night-outline">
+        <video id="modal-video-file" class="w-full h-full object-contain bg-black" controls playsinline></video>
+      </div>
+      <div id="modal-video-fallback" class="w-full h-56 rounded-md bg-night-surface-low border border-night-outline flex flex-col items-center justify-center gap-gutter-sm p-gutter-md text-center">
+        <span class="material-symbols-outlined text-headline-lg text-night-secondary">play_circle</span>
+        <span class="font-body text-body-md text-night-on-surface-variant">Video này chưa được gắn đường dẫn phát trực tiếp.</span>
+      </div>
+      <p id="modal-video-desc" class="font-body text-body-md text-night-on-surface-variant" data-design-text-token="body-md"></p>
+      <div class="flex items-center justify-between gap-gutter-md flex-wrap">
+        <a id="modal-video-external" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-gutter-md py-2.5 rounded-full border border-night-outline bg-night-surface-high text-night-on-surface hover:border-night-primary-bright font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-base">open_in_new</span>
+          <span>Mở video gốc</span>
+        </a>
+        <button type="button" onclick="closeVideoModal()" class="ml-auto px-gutter-lg py-2.5 rounded-full bg-night-primary text-night-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">Đóng</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- All Videos Archive Grid Modal -->
+  <div id="all-videos-modal" onclick="if (event.target === this) closeAllVideosModal()" class="hidden fixed inset-0 z-50 bg-night-surface/85 backdrop-blur-sm flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="all-videos-title">
+    <div class="bg-night-surface-container border border-night-outline rounded-xl max-w-5xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-gutter-xl py-gutter-lg border-b border-night-outline flex items-center justify-between gap-gutter-md bg-night-surface-low/60 shrink-0">
+        <div class="flex flex-col gap-0.5">
+          <h3 id="all-videos-title" class="font-headline text-headline-md text-night-on-surface uppercase" data-design-text-token="headline-md">TẤT CẢ VIDEO HIGHLIGHT</h3>
+          <p class="font-body text-body-md text-night-on-surface-variant" data-design-text-token="body-md">Cuộn xuống để xem thêm các đêm diễn trước đây của DJ TUZEN</p>
+        </div>
+        <button type="button" onclick="closeAllVideosModal()" aria-label="Đóng danh sách video" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-night-surface-high text-night-on-surface hover:bg-night-primary hover:text-night-on-primary transition-colors shrink-0">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto overscroll-contain scroll-smooth comment-scroll p-gutter-lg">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md"><div role="button" tabindex="0" onclick="closeAllVideosModal(); openVideoModal(&#34;SÚNG KHÓI&#34;, &#34;súng khói cùng nhạc vinahouse cực xung&#34;, &#34;https://youtu.be/K87jWRFG7g0?si=DuB4vrEPmHdG7U-5&#34;, &#34;https://youtu.be/K87jWRFG7g0?si=DuB4vrEPmHdG7U-5&#34;)" class="group bg-night-surface-low border border-night-outline rounded-lg overflow-hidden cursor-pointer flex flex-col justify-between hover:border-night-primary-bright transition-colors"><div class="relative h-40 overflow-hidden"><img src="https://img.youtube.com/vi/K87jWRFG7g0/hqdefault.jpg" alt="SÚNG KHÓI" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"><div class="absolute inset-0 bg-night-surface/40 flex items-center justify-center"><span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-night-primary text-night-on-primary shadow-md"><span class="material-symbols-outlined" aria-hidden="true">play_arrow</span></span></div><span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-night-surface-low/90 border border-night-outline font-mono text-[11px] text-night-secondary">LIVE SET</span><span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-full bg-night-surface-low/90 font-mono text-[11px] text-night-on-surface tabular-nums">03:00</span></div><div class="p-3.5 flex flex-col gap-2 flex-1 justify-between"><div class="flex flex-col gap-1"><h4 class="font-title text-title-md text-night-on-surface">SÚNG KHÓI</h4></div><div class="pt-2 border-t border-night-outline/70 flex items-center justify-between font-mono text-[11px] text-night-on-surface-variant tabular-nums"><span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-night-secondary" aria-hidden="true">visibility</span><span data-video-view-key="https://youtu.be/K87jWRFG7g0?si=DuB4vrEPmHdG7U-5" data-base-views="0">0</span></span><button type="button" data-video-like-key="https://youtu.be/K87jWRFG7g0?si=DuB4vrEPmHdG7U-5" data-base-likes="0" data-like-variant="modal" onclick="event.stopPropagation(); toggleVideoLike(this)" aria-pressed="false" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-night-surface border border-night-outline hover:border-night-primary-bright hover:text-night-primary-bright transition-colors"><span class="material-symbols-outlined text-[13px]" aria-hidden="true">favorite</span><span class="video-like-count">0</span></button></div></div></div><div role="button" tabindex="0" onclick="closeAllVideosModal(); openVideoModal(&#34;DJ TUZEN x MC Sơn Ca&#34;, &#34;Vinahouse Căng xung Tươi&#34;, &#34;https://youtu.be/1CmCQusDv0c?si=unrRIXNsDBTbxA6A&#34;, &#34;https://youtu.be/1CmCQusDv0c?si=unrRIXNsDBTbxA6A&#34;)" class="group bg-night-surface-low border border-night-outline rounded-lg overflow-hidden cursor-pointer flex flex-col justify-between hover:border-night-primary-bright transition-colors"><div class="relative h-40 overflow-hidden"><img src="https://img.youtube.com/vi/1CmCQusDv0c/hqdefault.jpg" alt="DJ TUZEN x MC Sơn Ca" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"><div class="absolute inset-0 bg-night-surface/40 flex items-center justify-center"><span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-night-secondary text-night-on-secondary shadow-md"><span class="material-symbols-outlined" aria-hidden="true">play_arrow</span></span></div><span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-night-surface-low/90 border border-night-outline font-mono text-[11px] text-night-secondary">LIVE SET</span><span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-full bg-night-surface-low/90 font-mono text-[11px] text-night-on-surface tabular-nums">03:00</span></div><div class="p-3.5 flex flex-col gap-2 flex-1 justify-between"><div class="flex flex-col gap-1"><h4 class="font-title text-title-md text-night-on-surface">DJ TUZEN x MC Sơn Ca</h4></div><div class="pt-2 border-t border-night-outline/70 flex items-center justify-between font-mono text-[11px] text-night-on-surface-variant tabular-nums"><span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-night-secondary" aria-hidden="true">visibility</span><span data-video-view-key="https://youtu.be/1CmCQusDv0c?si=unrRIXNsDBTbxA6A" data-base-views="0">0</span></span><button type="button" data-video-like-key="https://youtu.be/1CmCQusDv0c?si=unrRIXNsDBTbxA6A" data-base-likes="0" data-like-variant="modal" onclick="event.stopPropagation(); toggleVideoLike(this)" aria-pressed="false" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-night-surface border border-night-outline hover:border-night-primary-bright hover:text-night-primary-bright transition-colors"><span class="material-symbols-outlined text-[13px]" aria-hidden="true">favorite</span><span class="video-like-count">0</span></button></div></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="464f0fd25d31648c===../../images/highlight_club_set.jpg|||464f0fd25d31648c===../../images/highlight_club_set.jpg|||8353979f2aa172df===../../images/highlight_wedding_afterparty.jpg|||c5006d4d1f57449e===../../images/equipment_smoke_gun.jpg|||b4606cedc78aeaf0===../../images/equipment_dj_console.jpg|||eba05ad8af4334d9===../../images/hero_dj_tuzen.jpg">
+    function switchScheduleTab(tab) {
+      const showsTab = document.getElementById('tab-shows');
+      const rentalTab = document.getElementById('tab-rental');
+      const showsPanel = document.getElementById('panel-shows');
+      const rentalPanel = document.getElementById('panel-rental');
+
+      if (tab === 'shows') {
+        showsTab.setAttribute('aria-selected', 'true');
+        showsTab.className = 'px-gutter-lg py-2.5 rounded-full bg-night-primary text-night-on-primary font-label text-label-lg transition-colors';
+        rentalTab.setAttribute('aria-selected', 'false');
+        rentalTab.className = 'px-gutter-lg py-2.5 rounded-full text-night-on-surface-variant font-label text-label-lg hover:text-night-on-surface transition-colors';
+        showsPanel.hidden = false;
+        rentalPanel.hidden = true;
+        scrollScheduleToBottom('shows-scroll-box');
+      } else {
+        rentalTab.setAttribute('aria-selected', 'true');
+        rentalTab.className = 'px-gutter-lg py-2.5 rounded-full bg-night-primary text-night-on-primary font-label text-label-lg transition-colors';
+        showsTab.setAttribute('aria-selected', 'false');
+        showsTab.className = 'px-gutter-lg py-2.5 rounded-full text-night-on-surface-variant font-label text-label-lg hover:text-night-on-surface transition-colors';
+        rentalPanel.hidden = false;
+        showsPanel.hidden = true;
+        scrollScheduleToBottom('rental-scroll-box');
+      }
+    }
+
+    function scrollScheduleToBottom(id) {
+      const box = document.getElementById(id);
+      if (box) {
+        box.scrollTop = box.scrollHeight;
+      }
+    }
+
+    scrollScheduleToBottom('shows-scroll-box');
+
+    function selectEventType(key, label) {
+      document.getElementById('selected-event-type').value = label;
+      ['wedding', 'birthday', 'club'].forEach(function (k) {
+        const btn = document.getElementById('event-' + k);
+        if (k === key) {
+          btn.setAttribute('aria-selected', 'true');
+          btn.className = 'inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-xl bg-night-primary text-night-on-primary font-label text-label-lg shadow-md transition-all';
+        } else {
+          btn.setAttribute('aria-selected', 'false');
+          btn.className = 'inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-xl text-night-on-surface-variant font-label text-label-lg hover:text-night-on-surface hover:bg-night-surface-high/60 transition-all';
+        }
+      });
+    }
+
+    function handleServiceSelectionChange(source) {
+      const dj = document.getElementById('svc-dj');
+      const smoke = document.getElementById('svc-smoke');
+      const deck = document.getElementById('svc-deck');
+      if (!dj || !smoke || !deck) return;
+
+      if (source === 'dj' && dj.checked) {
+        smoke.checked = false;
+        deck.checked = false;
+      } else if ((source === 'smoke' || source === 'deck') && (smoke.checked || deck.checked)) {
+        dj.checked = false;
+      }
+      updateBookingSubmitState();
+    }
+
+    function selectServiceOption(type) {
+      const dj = document.getElementById('svc-dj');
+      const smoke = document.getElementById('svc-smoke');
+      const deck = document.getElementById('svc-deck');
+      if (!dj || !smoke || !deck) return;
+
+      if (type === 'booking-dj') {
+        dj.checked = true;
+        smoke.checked = false;
+        deck.checked = false;
+      } else if (type === 'smoke-gun') {
+        dj.checked = false;
+        smoke.checked = true;
+      } else if (type === 'dj-deck') {
+        dj.checked = false;
+        deck.checked = true;
+      }
+      updateBookingSubmitState();
+    }
+
+    function prefillDate(dateStr) {
+      document.getElementById('booking-date').value = dateStr;
+      selectServiceOption('booking-dj');
+    }
+
+    function prefillRental(dateStr) {
+      document.getElementById('booking-date').value = dateStr;
+      document.getElementById('svc-dj').checked = false;
+      document.getElementById('svc-smoke').checked = true;
+      document.getElementById('svc-deck').checked = true;
+      updateBookingSubmitState();
+    }
+
+    function getBookingValidationResult() {
+      const dj = document.getElementById('svc-dj');
+      const smoke = document.getElementById('svc-smoke');
+      const deck = document.getElementById('svc-deck');
+      const nameInput = document.getElementById('booking-name');
+      const phoneInput = document.getElementById('booking-phone');
+      const dateInput = document.getElementById('booking-date');
+      const locationInput = document.getElementById('booking-location');
+
+      const hasService = Boolean((dj && dj.checked) || (smoke && smoke.checked) || (deck && deck.checked));
+      if (!hasService) {
+        return { valid: false, message: 'Vui lòng chọn ít nhất một dịch vụ (Booking DJ, Súng khói hoặc Bàn DJ Pioneer).', focusEl: dj };
+      }
+
+      const nameVal = nameInput ? nameInput.value.trim() : '';
+      if (!nameVal) {
+        return { valid: false, message: 'Vui lòng điền Họ tên / Đơn vị.', focusEl: nameInput };
+      }
+
+      const phoneVal = phoneInput ? phoneInput.value.trim() : '';
+      if (!phoneVal) {
+        return { valid: false, message: 'Vui lòng điền Số điện thoại / Zalo.', focusEl: phoneInput };
+      }
+      if (phoneVal.replace(/\D/g, '').length < 9) {
+        return { valid: false, message: 'Vui lòng nhập Số điện thoại / Zalo hợp lệ (ít nhất 9 chữ số).', focusEl: phoneInput };
+      }
+
+      const dateVal = dateInput ? dateInput.value.trim() : '';
+      if (!dateVal) {
+        return { valid: false, message: 'Vui lòng chọn Ngày sự kiện.', focusEl: dateInput };
+      }
+
+      const locationVal = locationInput ? locationInput.value.trim() : '';
+      if (!locationVal) {
+        return { valid: false, message: 'Vui lòng điền Địa điểm tổ chức.', focusEl: locationInput };
+      }
+
+      return {
+        valid: true,
+        data: {
+          eventType: (document.getElementById('selected-event-type') || {}).value || 'Tiệc cưới',
+          services: [
+            dj && dj.checked ? 'Booking DJ (Tặng MC Hype & Súng khói)' : '',
+            smoke && smoke.checked ? 'Súng khói' : '',
+            deck && deck.checked ? 'Bàn DJ Pioneer' : ''
+          ].filter(Boolean),
+          name: nameVal,
+          phone: phoneVal,
+          date: dateVal,
+          location: locationVal
+        }
+      };
+    }
+
+    function updateBookingSubmitState() {
+      const submitBtn = document.getElementById('booking-submit-btn');
+      const errorBox = document.getElementById('booking-error');
+      const check = getBookingValidationResult();
+      if (submitBtn) {
+        if (check.valid) {
+          submitBtn.classList.remove('opacity-60');
+        } else {
+          submitBtn.classList.add('opacity-60');
+        }
+      }
+      if (check.valid && errorBox) {
+        errorBox.classList.add('hidden');
+        errorBox.textContent = '';
+      }
+    }
+
+    (function initBookingFormValidation() {
+      const form = document.getElementById('booking-form');
+      if (!form) return;
+      form.addEventListener('input', function () {
+        const successBox = document.getElementById('booking-success');
+        if (successBox) successBox.classList.add('hidden');
+        updateBookingSubmitState();
+      });
+      form.addEventListener('change', function () {
+        const successBox = document.getElementById('booking-success');
+        if (successBox) successBox.classList.add('hidden');
+        updateBookingSubmitState();
+      });
+      updateBookingSubmitState();
+    })();
+
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      const errorBox = document.getElementById('booking-error');
+      const successBox = document.getElementById('booking-success');
+      const check = getBookingValidationResult();
+
+      if (!check.valid) {
+        if (successBox) successBox.classList.add('hidden');
+        if (errorBox) {
+          errorBox.textContent = check.message;
+          errorBox.classList.remove('hidden');
+        }
+        if (check.focusEl && typeof check.focusEl.focus === 'function') {
+          check.focusEl.focus();
+        }
+        return;
+      }
+
+      if (errorBox) {
+        errorBox.classList.add('hidden');
+        errorBox.textContent = '';
+      }
+
+      const BOOKING_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzt9TDn55pGyL1z64vQNjZOzkbyyN5mq4k7DXwn_yd-TOWmJ_usPumiWcBjFT8EmR8O/exec';
+      try {
+        fetch(BOOKING_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(check.data)
+        }).catch(function () {});
+      } catch (err) {}
+
+      if (successBox) successBox.classList.remove('hidden');
+    }
+
+    let highlightWasDragged = false;
+
+    function sendYouTubeCommand(iframe, func, args) {
+      if (!iframe || !iframe.contentWindow) return;
+      try {
+        iframe.contentWindow.postMessage(JSON.stringify({
+          event: 'command',
+          func: func,
+          args: args || []
+        }), '*');
+      } catch (e) {}
+    }
+
+    function buildEmbedUrl(rawUrl, isAutoplayMuted) {
+      if (!rawUrl) return null;
+      const url = rawUrl.trim();
+      if (/facebook\.com|fb\.watch/i.test(url)) {
+        return {
+          type: 'iframe',
+          src: 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(url) + '&show_text=false&width=720&autoplay=true' + (isAutoplayMuted ? '&mute=true' : '&mute=false')
+        };
+      }
+      const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      if (ytMatch) {
+        return {
+          type: 'iframe',
+          isYouTube: true,
+          src: 'https://www.youtube.com/embed/' + ytMatch[1] + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1' + (isAutoplayMuted ? '&mute=1' : '&mute=0')
+        };
+      }
+      const ttMatch = url.match(/tiktok\.com\/.*\/video\/(\d+)/);
+      if (ttMatch) {
+        return {
+          type: 'iframe',
+          src: 'https://www.tiktok.com/embed/v2/' + ttMatch[1] + (isAutoplayMuted ? '?autoplay=1&muted=1' : '?autoplay=1&muted=0')
+        };
+      }
+      if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
+        return { type: 'video', src: url, muted: Boolean(isAutoplayMuted) };
+      }
+      return { type: 'iframe', src: url };
+    }
+
+    function stopOtherHighlightPlayers(exceptMediaBox) {
+      document.querySelectorAll('[data-inline-playing="true"]').forEach(function (box) {
+        if (exceptMediaBox && box === exceptMediaBox) return;
+        const videoEl = box.querySelector('video');
+        if (videoEl) {
+          try {
+            videoEl.pause();
+            videoEl.removeAttribute('src');
+            videoEl.load();
+          } catch (e) {}
+        }
+        const iframe = box.querySelector('iframe');
+        if (iframe) {
+          sendYouTubeCommand(iframe, 'stopVideo', []);
+          sendYouTubeCommand(iframe, 'pauseVideo', []);
+          try { iframe.src = ''; } catch (e) {}
+        }
+        if (box._posterHtml) {
+          box.innerHTML = box._posterHtml;
+        } else {
+          const ytThumbMatch = iframe && iframe.getAttribute('src') ? iframe.getAttribute('src').match(/\/embed\/([A-Za-z0-9_-]{6,})/) : null;
+          const thumbSrc = ytThumbMatch ? 'https://img.youtube.com/vi/' + ytThumbMatch[1] + '/hqdefault.jpg' : 'https://lh3.googleusercontent.com/aida/ALJJyrBpxQb7sF83HG9OMM9H_Ic-NS8izneJBDoXDNfRC8VN9HsgKOPPamSghmAXvJW8K2Z8SqJJfQemhFShARojmz0yRGn48RdaNLJwQ2buWyc-yDCEv4WrzNERPE1in87K1gnVop2IXYlfFjlsLu4zSXdoSHC3hCxMFaIL1vZWP9I3NBjJSYry6QoiW4TIkmrQrDcqMnrazAba4YUDJZf5tsI09kFWilOi4C5zDyD2zOfGkXKdhc921OOKCktjow';
+          box.innerHTML =
+            '<img src="' + thumbSrc + '" alt="Video Highlight" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">' +
+            '<div class="absolute inset-0 bg-night-surface/45 group-hover:bg-night-surface/30 transition-colors duration-300 flex items-center justify-center">' +
+              '<span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-night-primary text-night-on-primary shadow-lg group-hover:scale-110 transition-transform duration-300 ease-out">' +
+                '<span class="material-symbols-outlined text-headline-md" aria-hidden="true">play_arrow</span>' +
+              '</span>' +
+            '</div>';
+        }
+        box.removeAttribute('data-inline-playing');
+      });
+    }
+
+    function playHighlightInline(mediaBox, title, desc, videoUrl, videoKey, isAutoplayMuted) {
+      if (!mediaBox) return;
+      const resolved = buildEmbedUrl(videoUrl, isAutoplayMuted);
+      if (!resolved) {
+        openVideoModal(title, desc, videoUrl, videoKey);
+        return;
+      }
+
+      stopOtherHighlightPlayers(mediaBox);
+      if (!mediaBox._posterHtml && mediaBox.getAttribute('data-inline-playing') !== 'true') {
+        mediaBox._posterHtml = mediaBox.innerHTML;
+      }
+
+      mediaBox.setAttribute('data-inline-playing', 'true');
+      mediaBox.innerHTML = '';
+
+      if (resolved.type === 'video') {
+        const videoEl = document.createElement('video');
+        videoEl.src = resolved.src;
+        videoEl.controls = true;
+        videoEl.autoplay = true;
+        videoEl.playsInline = true;
+        videoEl.muted = Boolean(resolved.muted);
+        videoEl.volume = 1.0;
+        videoEl.className = 'w-full h-full object-cover bg-black';
+        mediaBox.appendChild(videoEl);
+        videoEl.play().catch(function () {});
+
+        if (!resolved.muted) {
+          const unlockVideoAudio = function () {
+            videoEl.muted = false;
+            videoEl.volume = 1.0;
+            videoEl.play().catch(function () {});
+            window.removeEventListener('pointerdown', unlockVideoAudio);
+            window.removeEventListener('keydown', unlockVideoAudio);
+            window.removeEventListener('touchstart', unlockVideoAudio);
+          };
+          window.addEventListener('pointerdown', unlockVideoAudio, { once: true, passive: true });
+          window.addEventListener('keydown', unlockVideoAudio, { once: true, passive: true });
+          window.addEventListener('touchstart', unlockVideoAudio, { once: true, passive: true });
+        }
+      } else {
+        const iframe = document.createElement('iframe');
+        iframe.src = resolved.src;
+        iframe.title = title || 'Video Highlight';
+        iframe.className = 'w-full h-full border-0 bg-black';
+        iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+        iframe.setAttribute('allowfullscreen', '');
+        mediaBox.appendChild(iframe);
+
+        if (resolved.isYouTube && !isAutoplayMuted) {
+          const boostYouTubeVolume = function () {
+            sendYouTubeCommand(iframe, 'unMute', []);
+            sendYouTubeCommand(iframe, 'setVolume', [100]);
+            sendYouTubeCommand(iframe, 'playVideo', []);
+          };
+          iframe.addEventListener('load', function () {
+            boostYouTubeVolume();
+            setTimeout(boostYouTubeVolume, 400);
+          });
+          const unlockYouTubeAudio = function () {
+            boostYouTubeVolume();
+            window.removeEventListener('pointerdown', unlockYouTubeAudio);
+            window.removeEventListener('keydown', unlockYouTubeAudio);
+            window.removeEventListener('touchstart', unlockYouTubeAudio);
+          };
+          window.addEventListener('pointerdown', unlockYouTubeAudio, { once: true, passive: true });
+          window.addEventListener('keydown', unlockYouTubeAudio, { once: true, passive: true });
+          window.addEventListener('touchstart', unlockYouTubeAudio, { once: true, passive: true });
+        }
+      }
+
+      const expandBtn = document.createElement('button');
+      expandBtn.type = 'button';
+      expandBtn.className = 'absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-night-surface-low/90 border border-night-outline text-night-on-surface hover:border-night-secondary hover:text-night-secondary font-mono text-[11px] transition-colors';
+      expandBtn.innerHTML = '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">open_in_full</span><span>Mở lớn</span>';
+      expandBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        openVideoModal(title, desc, videoUrl, videoKey);
+      });
+      mediaBox.appendChild(expandBtn);
+    }
+
+    function handleHighlightMediaClick(mediaBox, title, desc, videoUrl, videoKey) {
+      if (highlightWasDragged) {
+        highlightWasDragged = false;
+        return;
+      }
+      if (mediaBox && mediaBox.getAttribute('data-inline-playing') === 'true') {
+        openVideoModal(title, desc, videoUrl, videoKey);
+        return;
+      }
+      recordVideoView(videoKey || videoUrl || title);
+      playHighlightInline(mediaBox, title, desc, videoUrl, videoKey, false);
+    }
+
+    const VIDEO_STATS_STORAGE_KEY = 'dj_tuzen_video_stats_v1';
+
+    function loadVideoStats() {
+      try {
+        return JSON.parse(localStorage.getItem(VIDEO_STATS_STORAGE_KEY) || '{}') || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveVideoStats(stats) {
+      try {
+        localStorage.setItem(VIDEO_STATS_STORAGE_KEY, JSON.stringify(stats));
+      } catch (e) {}
+    }
+
+    function getVideoStats(videoKey, baseViews, baseLikes) {
+      const stats = loadVideoStats();
+      const entry = stats[videoKey] || { views: 0, liked: false };
+      return {
+        views: (Number(baseViews) || 0) + (Number(entry.views) || 0),
+        likes: (Number(baseLikes) || 0) + (entry.liked ? 1 : 0),
+        liked: Boolean(entry.liked)
+      };
+    }
+
+    function syncVideoStatsUI(videoKey) {
+      if (!videoKey) return;
+      document.querySelectorAll('[data-video-view-key]').forEach(function (el) {
+        if (el.getAttribute('data-video-view-key') !== videoKey) return;
+        const baseViews = Number(el.getAttribute('data-base-views')) || 0;
+        const current = getVideoStats(videoKey, baseViews, 0);
+        el.textContent = String(current.views);
+      });
+      document.querySelectorAll('[data-video-like-key]').forEach(function (btn) {
+        if (btn.getAttribute('data-video-like-key') !== videoKey) return;
+        const baseLikes = Number(btn.getAttribute('data-base-likes')) || 0;
+        const current = getVideoStats(videoKey, 0, baseLikes);
+        const countEl = btn.querySelector('.video-like-count');
+        if (countEl) countEl.textContent = String(current.likes);
+        const isModalBtn = btn.getAttribute('data-like-variant') === 'modal';
+        btn.setAttribute('aria-pressed', current.liked ? 'true' : 'false');
+        if (current.liked) {
+          btn.className = isModalBtn
+            ? 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-night-primary/20 border border-night-primary-bright text-night-primary-bright transition-colors'
+            : 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-night-primary/20 border border-night-primary-bright text-night-primary-bright shadow-[0_0_16px_-4px_rgba(255,77,121,0.55)] transition-colors font-mono text-mono-sm tabular-nums';
+        } else {
+          btn.className = isModalBtn
+            ? 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-night-surface border border-night-outline hover:border-night-primary-bright hover:text-night-primary-bright transition-colors'
+            : 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-night-surface-low border border-night-outline text-night-on-surface-variant hover:border-night-primary-bright hover:text-night-primary-bright transition-colors font-mono text-mono-sm tabular-nums';
+        }
+      });
+    }
+
+    function recordVideoView(videoKey) {
+      if (!videoKey) return;
+      const stats = loadVideoStats();
+      const entry = stats[videoKey] || { views: 0, liked: false };
+      entry.views = (Number(entry.views) || 0) + 1;
+      stats[videoKey] = entry;
+      saveVideoStats(stats);
+      syncVideoStatsUI(videoKey);
+    }
+
+    function openVideoModal(title, desc, videoUrl, videoKey) {
+      if (highlightWasDragged) {
+        highlightWasDragged = false;
+        return;
+      }
+      stopOtherHighlightPlayers(null);
+      recordVideoView(videoKey || videoUrl || title);
+      document.getElementById('modal-video-title').textContent = title;
+      document.getElementById('modal-video-desc').textContent = desc;
+
+      const embedWrap = document.getElementById('modal-video-embed-wrap');
+      const iframe = document.getElementById('modal-video-iframe');
+      const fileWrap = document.getElementById('modal-video-file-wrap');
+      const videoEl = document.getElementById('modal-video-file');
+      const fallback = document.getElementById('modal-video-fallback');
+      const externalLink = document.getElementById('modal-video-external');
+
+      embedWrap.classList.add('hidden');
+      fileWrap.classList.add('hidden');
+      fallback.classList.add('hidden');
+      iframe.src = '';
+      videoEl.pause();
+      videoEl.removeAttribute('src');
+      videoEl.load();
+
+      const resolved = buildEmbedUrl(videoUrl);
+      if (resolved && resolved.type === 'video') {
+        videoEl.src = resolved.src;
+        fileWrap.classList.remove('hidden');
+        videoEl.play().catch(function () {});
+      } else if (resolved && resolved.type === 'iframe') {
+        iframe.src = resolved.src;
+        embedWrap.classList.remove('hidden');
+      } else {
+        fallback.classList.remove('hidden');
+      }
+
+      if (videoUrl) {
+        externalLink.href = videoUrl;
+        externalLink.classList.remove('hidden');
+      } else {
+        externalLink.href = '#';
+        externalLink.classList.add('hidden');
+      }
+
+      document.getElementById('video-modal').classList.remove('hidden');
+    }
+
+    function closeVideoModal() {
+      const iframe = document.getElementById('modal-video-iframe');
+      const videoEl = document.getElementById('modal-video-file');
+      iframe.src = '';
+      videoEl.pause();
+      videoEl.removeAttribute('src');
+      videoEl.load();
+      document.getElementById('video-modal').classList.add('hidden');
+    }
+
+    function openAllVideosModal() {
+      document.getElementById('all-videos-modal').classList.remove('hidden');
+    }
+
+    function closeAllVideosModal() {
+      document.getElementById('all-videos-modal').classList.add('hidden');
+    }
+
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeVideoModal();
+        closeAllVideosModal();
+      }
+    });
+
+    function toggleVideoLike(btn) {
+      const videoKey = btn.getAttribute('data-video-like-key');
+      if (videoKey) {
+        const stats = loadVideoStats();
+        const entry = stats[videoKey] || { views: 0, liked: false };
+        entry.liked = !entry.liked;
+        stats[videoKey] = entry;
+        saveVideoStats(stats);
+        syncVideoStatsUI(videoKey);
+        return;
+      }
+      const isLiked = btn.getAttribute('aria-pressed') === 'true';
+      const countEl = btn.querySelector('.video-like-count');
+      const current = parseInt(countEl.textContent, 10) || 0;
+      if (isLiked) {
+        btn.setAttribute('aria-pressed', 'false');
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-night-surface-low border border-night-outline text-night-on-surface-variant hover:border-night-primary-bright hover:text-night-primary-bright transition-colors font-mono text-mono-sm tabular-nums';
+        countEl.textContent = String(Math.max(0, current - 1));
+      } else {
+        btn.setAttribute('aria-pressed', 'true');
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-night-primary/20 border border-night-primary-bright text-night-primary-bright shadow-[0_0_16px_-4px_rgba(255,77,121,0.55)] transition-colors font-mono text-mono-sm tabular-nums';
+        countEl.textContent = String(current + 1);
+      }
+    }
+
+    function getHighlightStep() {
+      const track = document.getElementById('highlight-carousel');
+      if (!track) return 560;
+      const firstCard = track.querySelector('[data-component-id="card-interactive"]');
+      if (!firstCard) return 560;
+      return firstCard.getBoundingClientRect().width + 24;
+    }
+
+    let highlightTargetScroll = 0;
+    let highlightCurrentScroll = 0;
+    let highlightRafId = null;
+
+    function startHighlightGlide() {
+      if (highlightRafId !== null) return;
+      const track = document.getElementById('highlight-carousel');
+      if (!track) return;
+
+      let lastTime = performance.now();
+      function step(now) {
+        const dt = Math.min(32, now - lastTime) / 16.667;
+        lastTime = now;
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        highlightTargetScroll = Math.max(0, Math.min(maxScroll, highlightTargetScroll));
+
+        const diff = highlightTargetScroll - highlightCurrentScroll;
+        if (Math.abs(diff) < 0.4) {
+          highlightCurrentScroll = highlightTargetScroll;
+          track.scrollLeft = highlightCurrentScroll;
+          highlightRafId = null;
+          return;
+        }
+
+        const ease = 1 - Math.pow(1 - 0.16, dt);
+        highlightCurrentScroll += diff * ease;
+        track.scrollLeft = highlightCurrentScroll;
+        highlightRafId = requestAnimationFrame(step);
+      }
+      highlightRafId = requestAnimationFrame(step);
+    }
+
+    function highlightGlideTo(nextTarget) {
+      const track = document.getElementById('highlight-carousel');
+      if (!track) return;
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      if (highlightRafId === null) {
+        highlightCurrentScroll = track.scrollLeft;
+      }
+      highlightTargetScroll = Math.max(0, Math.min(maxScroll, nextTarget));
+      startHighlightGlide();
+    }
+
+    function scrollHighlightCarousel(dir) {
+      const track = document.getElementById('highlight-carousel');
+      if (!track) return;
+      const base = highlightRafId !== null ? highlightTargetScroll : track.scrollLeft;
+      highlightGlideTo(base + dir * getHighlightStep());
+    }
+
+    function goToHighlightSlide(index) {
+      highlightGlideTo(index * getHighlightStep());
+    }
+
+    function updateHighlightCarouselUI() {
+      const track = document.getElementById('highlight-carousel');
+      const leftFade = document.getElementById('highlight-fade-left');
+      const rightFade = document.getElementById('highlight-fade-right');
+      const prevBtn = document.getElementById('highlight-prev');
+      const nextBtn = document.getElementById('highlight-next');
+      const dotsWrap = document.getElementById('highlight-dots');
+      if (!track) return;
+
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      const atStart = track.scrollLeft <= 6;
+      const atEnd = track.scrollLeft >= maxScroll - 6;
+
+      if (leftFade) leftFade.style.opacity = atStart ? '0' : '1';
+      if (rightFade) rightFade.style.opacity = atEnd ? '0' : '1';
+      if (prevBtn) prevBtn.disabled = atStart;
+      if (nextBtn) nextBtn.disabled = atEnd;
+
+      if (dotsWrap) {
+        const dots = dotsWrap.querySelectorAll('button');
+        const step = getHighlightStep();
+        const activeIdx = Math.min(dots.length - 1, Math.max(0, Math.round(track.scrollLeft / step)));
+        dots.forEach(function (dot, idx) {
+          if (idx === activeIdx) {
+            dot.className = 'h-2 w-7 rounded-full bg-night-secondary transition-all duration-300';
+          } else {
+            dot.className = 'h-2 w-2 rounded-full bg-night-outline hover:bg-night-on-surface-variant transition-all duration-300';
+          }
+        });
+      }
+    }
+
+    (function initHighlightCarousel() {
+      const track = document.getElementById('highlight-carousel');
+      if (!track) return;
+
+      track.addEventListener('scroll', function () {
+        if (highlightRafId === null) {
+          highlightCurrentScroll = track.scrollLeft;
+          highlightTargetScroll = track.scrollLeft;
+        }
+        updateHighlightCarouselUI();
+      }, { passive: true });
+      window.addEventListener('resize', updateHighlightCarouselUI);
+      updateHighlightCarouselUI();
+
+      track.addEventListener('wheel', function (e) {
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        if (maxScroll <= 0) return;
+        const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        if (delta === 0) return;
+
+        e.preventDefault();
+        e.stopPropagation();
+        const base = highlightRafId !== null ? highlightTargetScroll : track.scrollLeft;
+        highlightGlideTo(base + delta * 1.15);
+      }, { passive: false });
+
+      let isDown = false;
+      let startX = 0;
+      let scrollStart = 0;
+
+      track.addEventListener('mousedown', function (e) {
+        isDown = true;
+        highlightWasDragged = false;
+        if (highlightRafId !== null) {
+          cancelAnimationFrame(highlightRafId);
+          highlightRafId = null;
+        }
+        startX = e.pageX;
+        scrollStart = track.scrollLeft;
+        highlightCurrentScroll = scrollStart;
+        highlightTargetScroll = scrollStart;
+      });
+
+      window.addEventListener('mousemove', function (e) {
+        if (!isDown) return;
+        const dx = e.pageX - startX;
+        if (Math.abs(dx) > 6) {
+          highlightWasDragged = true;
+          const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+          const next = Math.max(0, Math.min(maxScroll, scrollStart - dx));
+          highlightCurrentScroll = next;
+          highlightTargetScroll = next;
+          track.scrollLeft = next;
+        }
+      });
+
+      window.addEventListener('mouseup', function () {
+        if (!isDown) return;
+        isDown = false;
+        setTimeout(function () { highlightWasDragged = false; }, 50);
+      });
+    })();
+
+    (function initHeroLaserStage() {
+      const canvas = document.getElementById('hero-laser-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let width = 0;
+      let height = 0;
+
+      const beams = [
+        { ox: 0.18, baseAngle: 0.62, amp: 0.28, speed: 0.9, phase: 0.2, width: 90, color: 'rgba(255, 77, 121, 0.20)', core: 'rgba(255, 77, 121, 0.55)' },
+        { ox: 0.35, baseAngle: 0.45, amp: 0.32, speed: 1.15, phase: 1.8, width: 70, color: 'rgba(0, 210, 255, 0.18)', core: 'rgba(0, 210, 255, 0.50)' },
+        { ox: 0.54, baseAngle: 0.30, amp: 0.34, speed: 0.85, phase: 3.1, width: 85, color: 'rgba(217, 27, 82, 0.20)', core: 'rgba(255, 77, 121, 0.50)' },
+        { ox: 0.72, baseAngle: -0.25, amp: 0.30, speed: 1.25, phase: 0.9, width: 75, color: 'rgba(0, 210, 255, 0.20)', core: 'rgba(0, 210, 255, 0.55)' },
+        { ox: 0.88, baseAngle: -0.52, amp: 0.26, speed: 1.0, phase: 2.4, width: 80, color: 'rgba(255, 184, 0, 0.14)', core: 'rgba(255, 184, 0, 0.40)' }
+      ];
+
+      // Moving-head Beam fixtures (narrow, high-intensity shafts with white-hot cores)
+      const movingBeams = [
+        { ox: 0.10, baseAngle: 0.48, amp: 0.36, speed: 1.35, phase: 0.0, width: 26, halo: 'rgba(0, 210, 255, 0.34)', core: 'rgba(255, 255, 255, 0.85)' },
+        { ox: 0.28, baseAngle: 0.22, amp: 0.38, speed: 1.05, phase: 1.5, width: 24, halo: 'rgba(255, 77, 121, 0.34)', core: 'rgba(255, 255, 255, 0.85)' },
+        { ox: 0.70, baseAngle: -0.24, amp: 0.38, speed: 1.05, phase: 1.5, width: 24, halo: 'rgba(0, 210, 255, 0.34)', core: 'rgba(255, 255, 255, 0.85)' },
+        { ox: 0.90, baseAngle: -0.48, amp: 0.36, speed: 1.35, phase: 0.0, width: 26, halo: 'rgba(255, 184, 0, 0.30)', core: 'rgba(255, 255, 255, 0.80)' }
+      ];
+
+      const curtainCols = 26;
+      const curtainRows = 5;
+
+      const discoPalette = [
+        { core: 'rgba(255, 77, 121, 0.72)', glow: 'rgba(255, 77, 121, 0.24)' },
+        { core: 'rgba(0, 210, 255, 0.72)', glow: 'rgba(0, 210, 255, 0.24)' },
+        { core: 'rgba(180, 76, 255, 0.72)', glow: 'rgba(180, 76, 255, 0.24)' },
+        { core: 'rgba(255, 184, 0, 0.70)', glow: 'rgba(255, 184, 0, 0.22)' }
+      ];
+
+      // Scattered disco-ball mirror reflections across the stage
+      const discoSpots = Array.from({ length: 42 }, function (_, i) {
+        return {
+          bx: ((i * 0.173) % 1),
+          by: ((i * 0.291) % 0.92) + 0.04,
+          r: 2.5 + (i % 4) * 2.2,
+          phase: i * 0.75,
+          speed: 0.14 + (i % 3) * 0.05,
+          colorIdx: i % 4
+        };
+      });
+
+      const particles = Array.from({ length: 28 }, function (_, i) {
+        return {
+          x: (i * 0.037) % 1,
+          y: (i * 0.071) % 1,
+          r: 1.2 + (i % 3) * 0.9,
+          vx: ((i % 2 === 0 ? 1 : -1) * (0.008 + (i % 4) * 0.004)),
+          vy: -(0.012 + (i % 5) * 0.005),
+          color: i % 3 === 0 ? 'rgba(0, 210, 255, 0.55)' : (i % 3 === 1 ? 'rgba(255, 77, 121, 0.55)' : 'rgba(255, 184, 0, 0.45)')
+        };
+      });
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width;
+        height = rect.height;
+        canvas.width = Math.max(1, Math.floor(width * dpr));
+        canvas.height = Math.max(1, Math.floor(height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function render(timeMs) {
+        if (!width || !height) return;
+        const t = timeMs * 0.001;
+        ctx.clearRect(0, 0, width, height);
+        ctx.globalCompositeOperation = 'lighter';
+
+        // Disco beat strobe (snappy on-beat + off-beat + 4-step color cycle)
+        const beat = Math.pow(Math.max(0, Math.sin(t * 7.8)), 3);
+        const offBeat = Math.pow(Math.max(0, Math.sin(t * 7.8 + Math.PI * 0.5)), 4);
+        const fastFlicker = 0.50 + 0.50 * Math.sin(t * 24.0);
+        const discoStep = Math.floor(t * 2.5);
+
+        // Disco mirror-ball scattered spots sweeping & twinkling
+        discoSpots.forEach(function (sp) {
+          const sx = ((sp.bx + t * sp.speed * 0.15) % 1) * width;
+          const sy = (sp.by + Math.sin(t * 1.4 + sp.phase) * 0.04) * height;
+          const twinkle = Math.pow(Math.max(0, Math.sin(t * 9.5 + sp.phase)), 2);
+          const pal = discoPalette[(sp.colorIdx + discoStep) % discoPalette.length];
+          const spotR = sp.r * (0.9 + 0.8 * twinkle);
+
+          const spotGrad = ctx.createRadialGradient(sx, sy, 0.5, sx, sy, spotR * 2.4);
+          spotGrad.addColorStop(0, 'rgba(255, 255, 255, ' + (0.65 * twinkle).toFixed(3) + ')');
+          spotGrad.addColorStop(0.35, pal.core);
+          spotGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.globalAlpha = 0.25 + 0.75 * twinkle;
+          ctx.fillStyle = spotGrad;
+          ctx.beginPath();
+          ctx.arc(sx, sy, spotR * 2.4, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+
+        // LED Curtain / Blinder Matrix (Đèn mành) along upper back stage
+        const curtainTop = 10;
+        const curtainHeight = Math.min(135, height * 0.34);
+        for (let c = 0; c < curtainCols; c++) {
+          const cx = ((c + 0.5) / curtainCols) * width;
+          const wave = 0.5 + 0.5 * Math.sin(t * 5.2 - c * 0.48);
+          const strandAlpha = 0.06 + 0.14 * wave + 0.16 * beat;
+
+          // Subtle vertical LED curtain strand glow
+          const strandGrad = ctx.createLinearGradient(cx, curtainTop, cx, curtainTop + curtainHeight);
+          strandGrad.addColorStop(0, 'rgba(255, 184, 0, ' + strandAlpha.toFixed(3) + ')');
+          strandGrad.addColorStop(0.5, 'rgba(255, 77, 121, ' + (strandAlpha * 0.7).toFixed(3) + ')');
+          strandGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.strokeStyle = strandGrad;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(cx, curtainTop);
+          ctx.lineTo(cx, curtainTop + curtainHeight);
+          ctx.stroke();
+
+          // Glowing LED pixel nodes along each curtain strand
+          for (let r = 0; r < curtainRows; r++) {
+            const cy = curtainTop + (r / (curtainRows - 1)) * (curtainHeight * 0.85);
+            const cellChase = Math.pow(0.5 + 0.5 * Math.sin(t * 8.0 - c * 0.55 - r * 0.7), 2);
+            const nodeAlpha = 0.18 + 0.65 * cellChase + 0.20 * offBeat;
+            const nodeColor = (c + r) % 3 === 0
+              ? 'rgba(255, 220, 140, ' + Math.min(1, nodeAlpha).toFixed(3) + ')'
+              : ((c + r) % 3 === 1
+                ? 'rgba(255, 77, 121, ' + Math.min(1, nodeAlpha).toFixed(3) + ')'
+                : 'rgba(0, 210, 255, ' + Math.min(1, nodeAlpha).toFixed(3) + ')');
+
+            ctx.fillStyle = nodeColor;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 1.8 + cellChase * 1.4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Subtle overhead strobe wash across the top stage
+        if (beat > 0.15) {
+          const strobeGrad = ctx.createRadialGradient(width * 0.55, 0, 10, width * 0.55, 0, width * 0.65);
+          strobeGrad.addColorStop(0, 'rgba(255, 255, 255, ' + (0.16 * beat).toFixed(3) + ')');
+          strobeGrad.addColorStop(0.4, 'rgba(0, 210, 255, ' + (0.12 * beat).toFixed(3) + ')');
+          strobeGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = strobeGrad;
+          ctx.fillRect(0, 0, width, height);
+        }
+
+        // Laser beams
+        beams.forEach(function (b, idx) {
+          const sx = width * b.ox;
+          const sy = 6;
+          const angle = b.baseAngle + Math.sin(t * b.speed + b.phase) * b.amp;
+          const len = height * 1.45;
+          const ex = sx + Math.sin(angle) * len;
+          const ey = sy + Math.cos(angle) * len;
+
+          // Alternating DMX flash per beam
+          const pulse = (idx % 2 === 0) ? (0.30 + 0.70 * beat) : (0.25 + 0.75 * offBeat);
+          const flashAlpha = pulse * (0.75 + 0.25 * fastFlicker);
+          const spread = b.width * (0.9 + 0.45 * pulse);
+
+          const dPal = discoPalette[(idx + discoStep) % discoPalette.length];
+          const grad = ctx.createLinearGradient(sx, sy, ex, ey);
+          grad.addColorStop(0, dPal.core);
+          grad.addColorStop(0.45, dPal.glow);
+          grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+          // Wide volumetric beam cone
+          ctx.globalAlpha = flashAlpha;
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(sx - 5, sy);
+          ctx.lineTo(sx + 5, sy);
+          ctx.lineTo(ex + spread, ey);
+          ctx.lineTo(ex - spread, ey);
+          ctx.closePath();
+          ctx.fill();
+
+          // Sharp inner laser ray
+          ctx.strokeStyle = dPal.core;
+          ctx.lineWidth = 1.8 + pulse * 1.8;
+          ctx.globalAlpha = Math.min(1, flashAlpha * 1.15);
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.lineTo(ex, ey);
+          ctx.stroke();
+
+          // Bright flashing lamp source flare at top truss
+          const flareR = 16 + pulse * 26;
+          const flareGrad = ctx.createRadialGradient(sx, sy, 1, sx, sy, flareR);
+          flareGrad.addColorStop(0, 'rgba(255, 255, 255, ' + (0.75 * pulse).toFixed(3) + ')');
+          flareGrad.addColorStop(0.35, dPal.core);
+          flareGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = flareGrad;
+          ctx.beginPath();
+          ctx.arc(sx, sy, flareR, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.globalAlpha = 1;
+        });
+
+        // Moving-head Beam lights (Đèn beam) with crisp narrow shafts & white-hot cores
+        movingBeams.forEach(function (mb, idx) {
+          const sx = width * mb.ox;
+          const sy = 10;
+          const angle = mb.baseAngle + Math.sin(t * mb.speed + mb.phase) * mb.amp;
+          const len = height * 1.5;
+          const ex = sx + Math.sin(angle) * len;
+          const ey = sy + Math.cos(angle) * len;
+          const beamPulse = (idx % 2 === 0) ? (0.45 + 0.55 * beat) : (0.40 + 0.60 * offBeat);
+
+          const beamGrad = ctx.createLinearGradient(sx, sy, ex, ey);
+          beamGrad.addColorStop(0, mb.core);
+          beamGrad.addColorStop(0.25, mb.halo);
+          beamGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+          ctx.globalAlpha = beamPulse;
+          ctx.fillStyle = beamGrad;
+          ctx.beginPath();
+          ctx.moveTo(sx - 6, sy);
+          ctx.lineTo(sx + 6, sy);
+          ctx.lineTo(ex + mb.width, ey);
+          ctx.lineTo(ex - mb.width, ey);
+          ctx.closePath();
+          ctx.fill();
+
+          // Intense white-hot beam center shaft
+          ctx.strokeStyle = mb.core;
+          ctx.lineWidth = 2.6 + beamPulse * 1.4;
+          ctx.globalAlpha = 0.55 * beamPulse;
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.lineTo(ex, ey);
+          ctx.stroke();
+
+          // Moving-head fixture lens glow
+          const lensGrad = ctx.createRadialGradient(sx, sy, 2, sx, sy, 22 + beamPulse * 16);
+          lensGrad.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+          lensGrad.addColorStop(0.4, mb.halo);
+          lensGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.globalAlpha = beamPulse;
+          ctx.fillStyle = lensGrad;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 22 + beamPulse * 16, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        });
+
+        // Floating stage haze / bokeh particles catching the strobe
+        particles.forEach(function (p) {
+          if (!prefersReducedMotion) {
+            p.x = (p.x + p.vx * 0.016 + 1) % 1;
+            p.y = (p.y + p.vy * 0.016 + 1) % 1;
+          }
+          ctx.globalAlpha = 0.45 + 0.55 * beat;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x * width, p.y * height, p.r * (1 + beat * 0.6), 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+
+        ctx.globalCompositeOperation = 'source-over';
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+      render(1800);
+
+      if (!prefersReducedMotion) {
+        function loop(now) {
+          render(now + 1800);
+          requestAnimationFrame(loop);
+        }
+        requestAnimationFrame(loop);
+      }
+    })();
+
+    const INTRO_COMMENTS_STORAGE_KEY = 'dj_tuzen_intro_comments_v1';
+
+    function loadIntroComments() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(INTRO_COMMENTS_STORAGE_KEY) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveIntroComments(comments) {
+      try {
+        localStorage.setItem(INTRO_COMMENTS_STORAGE_KEY, JSON.stringify(comments));
+      } catch (e) {}
+    }
+
+    function formatCommentTime(ts) {
+      if (!ts) return 'Vừa xong';
+      const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      if (diffSec < 60) return 'Vừa xong';
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return diffMin + ' phút trước';
+      const diffHour = Math.floor(diffMin / 60);
+      if (diffHour < 24) return diffHour + ' giờ trước';
+      const d = new Date(ts);
+      return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear();
+    }
+
+    function renderIntroComments() {
+      const list = document.getElementById('intro-comment-list');
+      const badge = document.getElementById('intro-comment-count');
+      if (!list) return;
+
+      const comments = loadIntroComments();
+      if (badge) badge.textContent = comments.length + ' BÌNH LUẬN';
+
+      if (comments.length === 0) {
+        list.innerHTML = '<p class="py-6 text-center font-body text-[13px] text-night-on-surface-variant">Chưa có nhận xét nào. Hãy là người đầu tiên chia sẻ cảm nhận!</p>';
+        updateIntroCommentScrollFades();
+        return;
+      }
+
+      list.innerHTML = '';
+      comments.forEach(function (item) {
+        const card = document.createElement('article');
+        card.className = 'snap-start bg-night-surface-low border border-night-outline rounded-lg p-3 flex flex-col gap-1.5 shrink-0';
+
+        const likeClass = item.liked
+          ? 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-night-primary/20 border border-night-primary-bright text-night-primary-bright transition-colors font-mono text-[11px] tabular-nums'
+          : 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-night-surface border border-night-outline text-night-on-surface-variant hover:text-night-primary-bright hover:border-night-primary-bright transition-colors font-mono text-[11px] tabular-nums';
+
+        card.innerHTML =
+          '<div class="flex items-center justify-between gap-gutter-sm">' +
+            '<div class="flex items-center gap-2">' +
+              '<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-night-primary/20 border border-night-primary-bright font-mono text-[10px] text-night-primary-bright"></span>' +
+              '<span class="font-label text-label-sm text-night-on-surface"></span>' +
+              '<span class="font-mono text-[11px] text-night-on-surface-variant"></span>' +
+            '</div>' +
+            '<button type="button" onclick="toggleIntroCommentLike(this)" aria-pressed="' + (item.liked ? 'true' : 'false') + '" class="' + likeClass + '">' +
+              '<span class="material-symbols-outlined text-[13px]" aria-hidden="true">favorite</span>' +
+              '<span class="intro-like-count"></span>' +
+            '</button>' +
+          '</div>' +
+          '<p class="font-body text-[13px] leading-snug text-night-on-surface-variant"></p>';
+
+        const spans = card.querySelectorAll('span');
+        spans[0].textContent = item.initials || 'KH';
+        spans[1].textContent = item.name || 'Khách hàng';
+        spans[2].textContent = '· ' + formatCommentTime(item.createdAt);
+        const likeBtn = card.querySelector('button');
+        likeBtn.setAttribute('data-comment-id', item.id);
+        likeBtn.querySelector('.intro-like-count').textContent = String(Number(item.likes) || 0);
+        card.querySelector('p').textContent = item.text || '';
+
+        list.appendChild(card);
+      });
+
+      updateIntroCommentScrollFades();
+    }
+
+    function toggleIntroCommentLike(btn) {
+      const commentId = btn.getAttribute('data-comment-id');
+      if (commentId) {
+        const comments = loadIntroComments();
+        const target = comments.find(function (c) { return c.id === commentId; });
+        if (target) {
+          target.liked = !target.liked;
+          target.likes = Math.max(0, (Number(target.likes) || 0) + (target.liked ? 1 : -1));
+          saveIntroComments(comments);
+          renderIntroComments();
+          return;
+        }
+      }
+      const isLiked = btn.getAttribute('aria-pressed') === 'true';
+      const countEl = btn.querySelector('.intro-like-count');
+      const current = parseInt(countEl.textContent, 10) || 0;
+      if (isLiked) {
+        btn.setAttribute('aria-pressed', 'false');
+        btn.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-night-surface border border-night-outline text-night-on-surface-variant hover:text-night-primary-bright hover:border-night-primary-bright transition-colors font-mono text-[11px] tabular-nums';
+        countEl.textContent = String(Math.max(0, current - 1));
+      } else {
+        btn.setAttribute('aria-pressed', 'true');
+        btn.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-night-primary/20 border border-night-primary-bright text-night-primary-bright transition-colors font-mono text-[11px] tabular-nums';
+        countEl.textContent = String(current + 1);
+      }
+    }
+
+    function updateIntroCommentScrollFades() {
+      const list = document.getElementById('intro-comment-list');
+      const topFade = document.getElementById('intro-scroll-fade-top');
+      const bottomFade = document.getElementById('intro-scroll-fade-bottom');
+      if (!list || !topFade || !bottomFade) return;
+
+      const atTop = list.scrollTop <= 4;
+      const atBottom = list.scrollTop + list.clientHeight >= list.scrollHeight - 4;
+
+      topFade.style.opacity = atTop ? '0' : '1';
+      bottomFade.style.opacity = atBottom ? '0' : '1';
+    }
+
+    (function initIntroCommentScroll() {
+      const list = document.getElementById('intro-comment-list');
+      if (!list) return;
+      list.addEventListener('scroll', updateIntroCommentScrollFades, { passive: true });
+      renderIntroComments();
+    })();
+
+    function submitIntroComment(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('intro-comment-name');
+      const textInput = document.getElementById('intro-comment-text');
+      const list = document.getElementById('intro-comment-list');
+
+      const name = nameInput.value.trim();
+      const text = textInput.value.trim();
+      if (!name || !text) return;
+
+      const initials = name.split(/\s+/).slice(0, 2).map(function (w) { return w[0] ? w[0].toUpperCase() : ''; }).join('') || 'KH';
+      const comments = loadIntroComments();
+      comments.unshift({
+        id: 'cmt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name: name,
+        initials: initials,
+        text: text,
+        createdAt: Date.now(),
+        likes: 0,
+        liked: false
+      });
+      saveIntroComments(comments);
+      renderIntroComments();
+      if (list) list.scrollTop = 0;
+      nameInput.value = '';
+      textInput.value = '';
+    }
+
+    (function initGoogleSheetsSync() {
+      const SHEET_ID = '1BkfwuHNLCylvclBtrEAnehbYQ1SzRiYJ1ZNYl3InYow';
+      const GIDS = {
+        shows: '0',
+        rental: '1901456212',
+        videos: '91126370'
+      };
+      const FALLBACK_COVERS = [
+        'https://lh3.googleusercontent.com/aida/ALJJyrBpxQb7sF83HG9OMM9H_Ic-NS8izneJBDoXDNfRC8VN9HsgKOPPamSghmAXvJW8K2Z8SqJJfQemhFShARojmz0yRGn48RdaNLJwQ2buWyc-yDCEv4WrzNERPE1in87K1gnVop2IXYlfFjlsLu4zSXdoSHC3hCxMFaIL1vZWP9I3NBjJSYry6QoiW4TIkmrQrDcqMnrazAba4YUDJZf5tsI09kFWilOi4C5zDyD2zOfGkXKdhc921OOKCktjow',
+        'https://lh3.googleusercontent.com/aida/ALJJyrB1Qq71cWTPa9daq3PWPV_6E_NW5Cdsx9vO1jaFzHhEbIEOcX6mXXFiMz6JrWzhefh6HVift7_ApxVOq6Qzlb0ASDKjFnv1HNnF28taVTrOJQHq0pSE4Vq380FcrG5hb5XFuUcHSdJNy4LkoV5hFlWK44tbtYNlDApfcZpqpkGUl3UvhnuMntS9Ekxa04k01Qe7ihlV-CNMrjKzYTvSRZ4EaOXNkM147NCF-mKt2mW_itcYYCODXaSP30DSwLNqI_9U6YzcNxY',
+        'https://lh3.googleusercontent.com/aida/ALJJyrDLfsm_Uv9uxAMj36KHKQIrwypLoJH85AV2HcvzSrkVQ35AsXpUVwFnUb6UH_2vh3VorHG6sc-RdfDAqzyw9MRtl6vsuCzB9sdRqEXzELE6-F6m2ltQGKdy2TPbIa-CM-75iWKxwOEHAbohAFPgvJFuteYEz8h2MxBSr7RVKjFKbe-iRKojRNS9umxYzYrlx6W5xJAiSieQzuOMO5Ydgy6rJ23fnfdRoe3lg0L_j125fbWMJzYyba-TcoUlHw',
+        'https://lh3.googleusercontent.com/aida/ALJJyrCxXnbCZgQBgGXVa2zE3GR1ls7OF25S-HDJzZYABtr2aI_8-2F_pFiZSL1PWvn8rLTyHDhe3aPBVxw6FFpluTP1M_-MliSEHpDI5AqrJRb4Cj6zQvvtBuImfDqTZuj9s4xrR-syK18PSKNllvYN2fEg40e7PUcORd9bu-ZTs-JF9ru_byEtoXgn-1xB9L8gMV8LhTkVO5ar4Rf0UXtyKHKYeIygG6QMDDJIBNZwCyg1KYCBcshv10QL4zKDxbd1',
+        'https://lh3.googleusercontent.com/aida/ALJJyrCGJmh-M9MpXnTEFRs9TY9tUbWGw2wU9fuVXUM793PWH_WahlQjISmV-0pBkO9vwY3ehwjQMlTYRNC46PvFN2_XozYto67715-td55Msc2GP1Kba0MUbeF3_1WQ6AsJHq25GnpwDsmHxGQbfI2SkLPKtUZ--eZEZ9sXXFmbfprCok8F7AJhBtEq-NgMM_Q-INdX4qpEn5r8Lk-Josz_w1J0s9BxH_bO3AY7xmZkhtoqc23jXLrMkg'
+      ];
+
+      function parseCSV(text) {
+        const rows = [];
+        let row = [];
+        let cell = '';
+        let inQuotes = false;
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          const next = text[i + 1];
+          if (inQuotes) {
+            if (ch === '"' && next === '"') {
+              cell += '"';
+              i++;
+            } else if (ch === '"') {
+              inQuotes = false;
+            } else {
+              cell += ch;
+            }
+          } else {
+            if (ch === '"') {
+              inQuotes = true;
+            } else if (ch === ',') {
+              row.push(cell.trim());
+              cell = '';
+            } else if (ch === '\r' && next === '\n') {
+              row.push(cell.trim());
+              rows.push(row);
+              row = [];
+              cell = '';
+              i++;
+            } else if (ch === '\n' || ch === '\r') {
+              row.push(cell.trim());
+              rows.push(row);
+              row = [];
+              cell = '';
+            } else {
+              cell += ch;
+            }
+          }
+        }
+        if (cell.length > 0 || row.length > 0) {
+          row.push(cell.trim());
+          rows.push(row);
+        }
+        return rows;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function isPastDateText(dateText) {
+        const m = String(dateText || '').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+        if (!m) return false;
+        const d = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        return d < today;
+      }
+
+      function renderStatusBadge(statusText, doneLabel) {
+        const normalized = String(statusText || '').toLowerCase();
+        const isDone = normalized.includes('đã diễn') || normalized.includes('đã hoàn thành') || normalized.includes('hoàn thành');
+        if (isDone) {
+          const label = statusText || doneLabel;
+          return '<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-label text-label-sm" data-design-text-token="label-sm"><svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>' + escapeHtml(label) + '</span>';
+        }
+        return '<span class="inline-flex items-center px-3 py-1 rounded-full bg-night-surface-high text-night-on-surface font-label text-label-sm border border-night-outline" data-design-text-token="label-sm">' + escapeHtml(statusText || 'Đã chốt lịch') + '</span>';
+      }
+
+      function fetchSheetRows(gid) {
+        return new Promise(function (resolve, reject) {
+          const cbName = '__gsheetCb_' + gid + '_' + Math.random().toString(36).slice(2, 8);
+          const script = document.createElement('script');
+          const timer = setTimeout(function () {
+            cleanup();
+            reject(new Error('Timeout'));
+          }, 12000);
+
+          function cleanup() {
+            clearTimeout(timer);
+            try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+            if (script.parentNode) script.parentNode.removeChild(script);
+          }
+
+          window[cbName] = function (resp) {
+            cleanup();
+            if (!resp || resp.status === 'error' || !resp.table) {
+              reject(new Error('Invalid sheet response'));
+              return;
+            }
+            const colLabels = (resp.table.cols || []).map(function (c) { return (c && c.label || '').trim(); });
+            const hasColLabels = colLabels.some(function (l) { return l.length > 0; });
+            const bodyRows = (resp.table.rows || []).map(function (r) {
+              const cells = (r && r.c) || [];
+              return cells.map(function (cell) {
+                if (!cell) return '';
+                const val = cell.f != null ? cell.f : cell.v;
+                return val == null ? '' : String(val).trim();
+              });
+            });
+            if (hasColLabels) {
+              resolve({ headers: colLabels, rows: bodyRows });
+            } else {
+              resolve({ headers: bodyRows[0] || [], rows: bodyRows.slice(1) });
+            }
+          };
+
+          script.onerror = function () {
+            cleanup();
+            reject(new Error('Script load error'));
+          };
+
+          script.src = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=' + encodeURIComponent('out:json;responseHandler:' + cbName) + '&gid=' + encodeURIComponent(gid) + '&_=' + Date.now();
+          document.head.appendChild(script);
+        });
+      }
+
+      function findColIndex(headers, keywords, fallbackIdx) {
+        for (let i = 0; i < headers.length; i++) {
+          const h = String(headers[i] || '').toLowerCase();
+          for (let k = 0; k < keywords.length; k++) {
+            if (h.indexOf(keywords[k]) !== -1) return i;
+          }
+        }
+        return fallbackIdx;
+      }
+
+      function syncShows() {
+        const tbody = document.querySelector('#panel-shows tbody');
+        fetchSheetRows(GIDS.shows).then(function (result) {
+          if (!tbody) return;
+          const headers = result.headers || [];
+          const iDate = findColIndex(headers, ['thời gian', 'ngày'], 0);
+          const iSession = findColIndex(headers, ['buổi'], -1);
+          const iEvent = findColIndex(headers, ['sự kiện'], iSession !== -1 ? 2 : 1);
+          const iPlace = findColIndex(headers, ['địa điểm'], iSession !== -1 ? 3 : 2);
+          const iStatus = findColIndex(headers, ['trạng thái'], -1);
+
+          const dataRows = (result.rows || []).filter(function (r) {
+            return (r[iDate] || '') && ((r[iEvent] || '') || (r[iPlace] || ''));
+          });
+          const heroShowCount = document.getElementById('hero-show-count');
+          const tickerShowCount = document.getElementById('ticker-show-count');
+          if (heroShowCount) heroShowCount.textContent = dataRows.length + '+ SHOWS';
+          if (tickerShowCount) tickerShowCount.textContent = dataRows.length + '+ Show';
+          if (dataRows.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="4" class="py-8 px-4 text-center font-body text-body-md text-night-on-surface-variant">Chưa có lịch diễn nào trong Google Trang tính.</td></tr>';
+            return;
+          }
+
+          tbody.innerHTML = dataRows.map(function (r) {
+            const dateText = r[iDate] || '';
+            const sessionText = iSession !== -1 ? (r[iSession] || '') : '';
+            const timeText = sessionText ? (dateText + ' · ' + sessionText) : dateText;
+            const eventText = r[iEvent] || 'Sự kiện';
+            const placeText = r[iPlace] || 'Theo yêu cầu';
+            const rawStatus = iStatus !== -1 ? (r[iStatus] || '') : '';
+            const statusText = rawStatus || (isPastDateText(dateText) ? 'Đã diễn' : 'Đã chốt lịch');
+            const isDone = /đã diễn|hoàn thành/i.test(statusText);
+            const rowClass = isDone ? 'hover:bg-night-surface-high transition-colors opacity-75' : 'hover:bg-night-surface-high transition-colors';
+            const textTone = isDone ? 'text-night-on-surface-variant' : 'text-night-on-surface';
+
+            return '<tr class="' + rowClass + '">' +
+              '<td class="py-4 px-4 font-mono text-mono-md tabular-nums ' + textTone + '"><span data-design-text-token="mono-md">' + escapeHtml(timeText) + '</span></td>' +
+              '<td class="py-4 px-4 font-body text-body-md ' + textTone + '"><span data-design-text-token="body-md">' + escapeHtml(eventText) + '</span></td>' +
+              '<td class="py-4 px-4 font-body text-body-md text-night-on-surface-variant"><span data-design-text-token="body-md">' + escapeHtml(placeText) + '</span></td>' +
+              '<td class="py-4 px-4">' + renderStatusBadge(statusText, 'Đã diễn') + '</td>' +
+            '</tr>';
+          }).join('');
+        }).catch(function () {
+          const heroShowCount = document.getElementById('hero-show-count');
+          const tickerShowCount = document.getElementById('ticker-show-count');
+          if (heroShowCount) heroShowCount.textContent = '0+ SHOWS';
+          if (tickerShowCount) tickerShowCount.textContent = '0+ Show';
+          if (tbody) tbody.innerHTML = '<tr><td colspan="4" class="py-8 px-4 text-center font-body text-body-md text-night-on-surface-variant">Không thể tải lịch diễn từ Google Trang tính.</td></tr>';
+        });
+      }
+
+      function syncRental() {
+        const tbody = document.querySelector('#panel-rental tbody');
+        fetchSheetRows(GIDS.rental).then(function (result) {
+          if (!tbody) return;
+          const headers = result.headers || [];
+          const iDate = findColIndex(headers, ['thời gian', 'ngày'], 0);
+          const iEquip = findColIndex(headers, ['thiết bị'], 1);
+          const iStatus = findColIndex(headers, ['trạng thái'], -1);
+
+          const dataRows = (result.rows || []).filter(function (r) {
+            return (r[iDate] || '') && (r[iEquip] || '');
+          });
+          if (dataRows.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="3" class="py-8 px-4 text-center font-body text-body-md text-night-on-surface-variant">Hiện chưa có lịch cho thuê thiết bị nào trong Google Trang tính.</td></tr>';
+            return;
+          }
+
+          tbody.innerHTML = dataRows.map(function (r) {
+            const dateText = r[iDate] || '';
+            const equipText = r[iEquip] || '';
+            const rawStatus = iStatus !== -1 ? (r[iStatus] || '') : '';
+            const statusText = rawStatus || (isPastDateText(dateText) ? 'Đã hoàn thành' : 'Đã chốt lịch');
+            const isDone = /đã hoàn thành|hoàn thành|đã diễn/i.test(statusText);
+            const rowClass = isDone ? 'hover:bg-night-surface-high transition-colors opacity-75' : 'hover:bg-night-surface-high transition-colors';
+            const textTone = isDone ? 'text-night-on-surface-variant' : 'text-night-on-surface';
+
+            return '<tr class="' + rowClass + '">' +
+              '<td class="py-4 px-4 font-mono text-mono-md tabular-nums ' + textTone + '"><span data-design-text-token="mono-md">' + escapeHtml(dateText) + '</span></td>' +
+              '<td class="py-4 px-4 font-body text-body-md ' + textTone + '"><span data-design-text-token="body-md">' + escapeHtml(equipText) + '</span></td>' +
+              '<td class="py-4 px-4">' + renderStatusBadge(statusText, 'Đã hoàn thành') + '</td>' +
+            '</tr>';
+          }).join('');
+        }).catch(function () {
+          if (tbody) tbody.innerHTML = '<tr><td colspan="3" class="py-8 px-4 text-center font-body text-body-md text-night-on-surface-variant">Không thể tải lịch cho thuê từ Google Trang tính.</td></tr>';
+        });
+      }
+
+      function resolveCover(linkUrl, customCover, idx) {
+        if (customCover) return customCover;
+        const ytMatch = String(linkUrl || '').match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+        if (ytMatch) return 'https://img.youtube.com/vi/' + ytMatch[1] + '/hqdefault.jpg';
+        return FALLBACK_COVERS[idx % FALLBACK_COVERS.length];
+      }
+
+      function syncVideos() {
+        const carousel = document.getElementById('highlight-carousel');
+        const modalGrid = document.querySelector('#all-videos-modal .grid');
+        const dotsWrap = document.getElementById('highlight-dots');
+        fetchSheetRows(GIDS.videos).then(function (result) {
+          if (!carousel || !modalGrid) return;
+          const dataRows = (result.rows || []).filter(function (r) {
+            return (r[0] || '') || (r[2] || '');
+          });
+          if (dataRows.length === 0) {
+            carousel.innerHTML = '<div class="w-full py-12 px-gutter-lg rounded-lg bg-night-surface-container border border-night-outline text-center font-body text-body-md text-night-on-surface-variant">Chưa có video nào trong Google Trang tính.</div>';
+            modalGrid.innerHTML = '<div class="col-span-full py-10 px-gutter-lg rounded-lg bg-night-surface-low border border-night-outline text-center font-body text-body-md text-night-on-surface-variant">Chưa có video nào trong Google Trang tính.</div>';
+            if (dotsWrap) dotsWrap.innerHTML = '';
+            return;
+          }
+
+          carousel.innerHTML = dataRows.map(function (r, idx) {
+            const title = r[0] || ('Video Highlight #' + (idx + 1));
+            const desc = r[1] || 'Highlight thực tế tại đêm diễn của DJ TUZEN.';
+            const link = r[2] || '';
+            const tag = r[3] || 'LIVE SET';
+            const duration = r[4] || '03:00';
+            const baseViews = parseInt(String(r[5] || '').replace(/[^\d]/g, ''), 10) || 0;
+            const baseLikes = parseInt(String(r[6] || '').replace(/[^\d]/g, ''), 10) || 0;
+            const videoKey = link || ('video-' + idx);
+            const stats = getVideoStats(videoKey, baseViews, baseLikes);
+            const cover = resolveCover(link, r[7], idx);
+            const isCyan = idx % 2 === 1;
+            const hoverBorder = isCyan ? 'hover:border-night-secondary hover:shadow-[0_14px_30px_-12px_rgba(0,210,255,0.40)]' : 'hover:border-night-primary-bright hover:shadow-[0_14px_30px_-12px_rgba(217,27,82,0.45)]';
+            const playBg = isCyan ? 'bg-night-secondary text-night-on-secondary' : 'bg-night-primary text-night-on-primary';
+            const likeBtnClass = stats.liked
+              ? 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-night-primary/20 border border-night-primary-bright text-night-primary-bright shadow-[0_0_16px_-4px_rgba(255,77,121,0.55)] transition-colors font-mono text-mono-sm tabular-nums'
+              : 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-night-surface-low border border-night-outline text-night-on-surface-variant hover:border-night-primary-bright hover:text-night-primary-bright transition-colors font-mono text-mono-sm tabular-nums';
+
+            return '<div data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group snap-start shrink-0 w-[82%] sm:w-[44%] lg:w-[calc(40%-19px)] bg-night-surface-container border border-night-outline rounded-lg overflow-hidden flex flex-col justify-between ' + hoverBorder + ' hover:-translate-y-1 transition-all duration-300 ease-out">' +
+              '<div role="button" tabindex="0" onclick="handleHighlightMediaClick(this, ' + escapeHtml(JSON.stringify(title)) + ', ' + escapeHtml(JSON.stringify(desc)) + ', ' + escapeHtml(JSON.stringify(link)) + ', ' + escapeHtml(JSON.stringify(videoKey)) + ')" class="relative h-60 overflow-hidden cursor-pointer">' +
+                '<img src="' + escapeHtml(cover) + '" alt="' + escapeHtml(title) + '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out">' +
+                '<div class="absolute inset-0 bg-night-surface/45 group-hover:bg-night-surface/30 transition-colors duration-300 flex items-center justify-center">' +
+                  '<span class="inline-flex items-center justify-center w-14 h-14 rounded-full ' + playBg + ' shadow-lg group-hover:scale-110 transition-transform duration-300 ease-out">' +
+                    '<span class="material-symbols-outlined text-headline-md" aria-hidden="true">play_arrow</span>' +
+                  '</span>' +
+                '</div>' +
+                '<span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-night-surface-low/90 border border-night-outline font-mono text-mono-sm text-night-secondary" data-design-text-token="mono-sm">' + escapeHtml(tag) + '</span>' +
+                '<span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-night-surface-low/90 font-mono text-mono-sm text-night-on-surface tabular-nums" data-design-text-token="mono-sm">' + escapeHtml(duration) + '</span>' +
+              '</div>' +
+              '<div role="button" tabindex="0" onclick="openVideoModal(' + escapeHtml(JSON.stringify(title)) + ', ' + escapeHtml(JSON.stringify(desc)) + ', ' + escapeHtml(JSON.stringify(link)) + ', ' + escapeHtml(JSON.stringify(videoKey)) + ')" class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between cursor-pointer">' +
+                '<div class="flex flex-col gap-gutter-xs">' +
+                  '<h3 class="font-title text-title-lg text-night-on-surface" data-design-text-token="title-lg">' + escapeHtml(title) + '</h3>' +
+                  '<p class="font-body text-body-md text-night-on-surface-variant text-pretty" data-design-text-token="body-md">' + escapeHtml(desc) + '</p>' +
+                '</div>' +
+                '<div class="pt-3 border-t border-night-outline/70 flex items-center justify-between gap-gutter-sm">' +
+                  '<span class="inline-flex items-center gap-1.5 font-mono text-mono-sm text-night-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' +
+                    '<span class="material-symbols-outlined text-[16px] text-night-secondary" aria-hidden="true">visibility</span>' +
+                    '<span><span data-video-view-key="' + escapeHtml(videoKey) + '" data-base-views="' + baseViews + '">' + stats.views + '</span> lượt xem</span>' +
+                  '</span>' +
+                  '<button type="button" data-video-like-key="' + escapeHtml(videoKey) + '" data-base-likes="' + baseLikes + '" onclick="event.stopPropagation(); toggleVideoLike(this)" aria-pressed="' + (stats.liked ? 'true' : 'false') + '" aria-label="Thả tim video" class="' + likeBtnClass + '">' +
+                    '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">favorite</span>' +
+                    '<span class="video-like-count">' + stats.likes + '</span>' +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+
+          modalGrid.innerHTML = dataRows.map(function (r, idx) {
+            const title = r[0] || ('Video Highlight #' + (idx + 1));
+            const desc = r[1] || 'Highlight thực tế tại đêm diễn của DJ TUZEN.';
+            const link = r[2] || '';
+            const tag = r[3] || 'LIVE SET';
+            const duration = r[4] || '03:00';
+            const baseViews = parseInt(String(r[5] || '').replace(/[^\d]/g, ''), 10) || 0;
+            const baseLikes = parseInt(String(r[6] || '').replace(/[^\d]/g, ''), 10) || 0;
+            const videoKey = link || ('video-' + idx);
+            const stats = getVideoStats(videoKey, baseViews, baseLikes);
+            const cover = resolveCover(link, r[7], idx);
+            const isCyan = idx % 2 === 1;
+            const playBg = isCyan ? 'bg-night-secondary text-night-on-secondary' : 'bg-night-primary text-night-on-primary';
+            const modalLikeClass = stats.liked
+              ? 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-night-primary/20 border border-night-primary-bright text-night-primary-bright transition-colors'
+              : 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-night-surface border border-night-outline hover:border-night-primary-bright hover:text-night-primary-bright transition-colors';
+
+            return '<div role="button" tabindex="0" onclick="closeAllVideosModal(); openVideoModal(' + escapeHtml(JSON.stringify(title)) + ', ' + escapeHtml(JSON.stringify(desc)) + ', ' + escapeHtml(JSON.stringify(link)) + ', ' + escapeHtml(JSON.stringify(videoKey)) + ')" class="group bg-night-surface-low border border-night-outline rounded-lg overflow-hidden cursor-pointer flex flex-col justify-between hover:border-night-primary-bright transition-colors">' +
+              '<div class="relative h-40 overflow-hidden">' +
+                '<img src="' + escapeHtml(cover) + '" alt="' + escapeHtml(title) + '" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">' +
+                '<div class="absolute inset-0 bg-night-surface/40 flex items-center justify-center">' +
+                  '<span class="inline-flex items-center justify-center w-11 h-11 rounded-full ' + playBg + ' shadow-md"><span class="material-symbols-outlined" aria-hidden="true">play_arrow</span></span>' +
+                '</div>' +
+                '<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-night-surface-low/90 border border-night-outline font-mono text-[11px] text-night-secondary">' + escapeHtml(tag) + '</span>' +
+                '<span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-full bg-night-surface-low/90 font-mono text-[11px] text-night-on-surface tabular-nums">' + escapeHtml(duration) + '</span>' +
+              '</div>' +
+              '<div class="p-3.5 flex flex-col gap-2 flex-1 justify-between">' +
+                '<div class="flex flex-col gap-1">' +
+                  '<h4 class="font-title text-title-md text-night-on-surface">' + escapeHtml(title) + '</h4>' +
+                '</div>' +
+                '<div class="pt-2 border-t border-night-outline/70 flex items-center justify-between font-mono text-[11px] text-night-on-surface-variant tabular-nums">' +
+                  '<span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-night-secondary" aria-hidden="true">visibility</span><span data-video-view-key="' + escapeHtml(videoKey) + '" data-base-views="' + baseViews + '">' + stats.views + '</span></span>' +
+                  '<button type="button" data-video-like-key="' + escapeHtml(videoKey) + '" data-base-likes="' + baseLikes + '" data-like-variant="modal" onclick="event.stopPropagation(); toggleVideoLike(this)" aria-pressed="' + (stats.liked ? 'true' : 'false') + '" class="' + modalLikeClass + '">' +
+                    '<span class="material-symbols-outlined text-[13px]" aria-hidden="true">favorite</span><span class="video-like-count">' + stats.likes + '</span>' +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+
+          if (dotsWrap) {
+            const dotCount = Math.min(dataRows.length, 5);
+            dotsWrap.innerHTML = dotCount > 1 ? Array.from({ length: dotCount }, function (_, i) {
+              return '<button type="button" onclick="goToHighlightSlide(' + i + ')" aria-label="Video ' + (i + 1) + '" class="h-2 ' + (i === 0 ? 'w-7 bg-night-secondary' : 'w-2 bg-night-outline hover:bg-night-on-surface-variant') + ' rounded-full transition-all duration-300"></button>';
+            }).join('') : '';
+          }
+
+          carousel.scrollLeft = 0;
+          window.dispatchEvent(new Event('resize'));
+
+          const firstRow = dataRows[0];
+          const firstMediaBox = carousel.querySelector('[data-component-id="card-interactive"] > [role="button"]');
+          if (firstRow && firstRow[2] && firstMediaBox) {
+            playHighlightInline(
+              firstMediaBox,
+              firstRow[0] || 'Video Highlight #1',
+              firstRow[1] || 'Highlight thực tế tại đêm diễn của DJ TUZEN.',
+              firstRow[2],
+              firstRow[2] || 'video-0',
+              false
+            );
+          }
+        }).catch(function () {
+          if (carousel) carousel.innerHTML = '<div class="w-full py-12 px-gutter-lg rounded-lg bg-night-surface-container border border-night-outline text-center font-body text-body-md text-night-on-surface-variant">Không thể tải video từ Google Trang tính.</div>';
+          if (modalGrid) modalGrid.innerHTML = '<div class="col-span-full py-10 px-gutter-lg rounded-lg bg-night-surface-low border border-night-outline text-center font-body text-body-md text-night-on-surface-variant">Không thể tải video từ Google Trang tính.</div>';
+        });
+      }
+
+      syncShows();
+      syncRental();
+      syncVideos();
+    })();
+  </script>
+
+
+</body></html>

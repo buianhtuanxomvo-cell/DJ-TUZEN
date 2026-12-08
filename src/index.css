@@ -1,0 +1,244 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-night-surface: #0B0D14;
+  --color-night-surface-low: #121521;
+  --color-night-surface-container: #181C2B;
+  --color-night-surface-high: #21263A;
+  --color-night-on-surface: #F4F6FB;
+  --color-night-on-surface-variant: #A5AECC;
+  --color-night-outline: #323A56;
+  --color-night-primary: #D91B52;
+  --color-night-primary-bright: #FF4D79;
+  --color-night-on-primary: #FFFFFF;
+  --color-night-secondary: #00D2FF;
+  --color-night-on-secondary: #051622;
+  --color-night-amber: #FFB800;
+  --color-night-on-amber: #1A1100;
+
+  --font-display: "Chakra Petch", sans-serif;
+  --font-headline: "Chakra Petch", sans-serif;
+  --font-title: "Chakra Petch", sans-serif;
+  --font-body: "Be Vietnam Pro", sans-serif;
+  --font-label: "Be Vietnam Pro", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --text-display-lg: 3.375rem;
+  --text-display-lg--line-height: 3.75rem;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 700;
+
+  --text-headline-lg: 2.125rem;
+  --text-headline-lg--line-height: 2.5rem;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-md: 1.5rem;
+  --text-headline-md--line-height: 1.875rem;
+  --text-headline-md--letter-spacing: 0px;
+  --text-headline-md--font-weight: 700;
+
+  --text-title-lg: 1.25rem;
+  --text-title-lg--line-height: 1.625rem;
+  --text-title-lg--letter-spacing: 0px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 1.0625rem;
+  --text-title-md--line-height: 1.4375rem;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.5rem;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.25rem;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-lg--letter-spacing: 0.2px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1rem;
+  --text-label-sm--letter-spacing: 0.4px;
+  --text-label-sm--font-weight: 600;
+
+  --text-mono-md: 0.875rem;
+  --text-mono-md--line-height: 1.25rem;
+  --text-mono-md--font-weight: 500;
+
+  --text-mono-sm: 0.75rem;
+  --text-mono-sm--line-height: 1rem;
+  --text-mono-sm--letter-spacing: 0.3px;
+  --text-mono-sm--font-weight: 500;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 56px;
+  --spacing-page-margin: 28px;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.85) hue-rotate(160deg);
+    cursor: pointer;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+@keyframes stageFlash {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.96);
+  }
+  35% {
+    opacity: 0.92;
+    transform: scale(1.1);
+  }
+  65% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  82% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+.animate-stage-flash-1 {
+  animation: stageFlash 1.5s ease-in-out infinite;
+}
+
+.animate-stage-flash-2 {
+  animation: stageFlash 1.8s ease-in-out 0.45s infinite;
+}
+
+.animate-stage-flash-3 {
+  animation: stageFlash 2.1s ease-in-out 0.9s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-stage-flash-1,
+  .animate-stage-flash-2,
+  .animate-stage-flash-3 {
+    animation: none;
+  }
+}
+
+.comment-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #5C6890 rgba(255, 255, 255, 0.04);
+}
+
+.comment-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.comment-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 9999px;
+}
+
+.comment-scroll::-webkit-scrollbar-thumb {
+  background-color: #5C6890;
+  border-radius: 9999px;
+}
+
+.comment-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #00D2FF;
+}
+
+.gsi-material-button {
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  -webkit-appearance: none;
+  background-color: #ffffff;
+  background-image: none;
+  border: 1px solid #747775;
+  border-radius: 9999px;
+  box-sizing: border-box;
+  color: #1f1f1f;
+  cursor: pointer;
+  font-family: "Be Vietnam Pro", Roboto, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  height: 38px;
+  letter-spacing: 0.2px;
+  outline: none;
+  overflow: hidden;
+  padding: 0 14px;
+  position: relative;
+  text-align: center;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+  vertical-align: middle;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gsi-material-button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.gsi-material-button:hover:not(:disabled) {
+  box-shadow: 0 1px 3px 1px rgba(0, 0, 0, 0.28);
+}
+
+.gsi-material-button .gsi-material-button-content-wrapper {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 8px;
+  height: 100%;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+}
+
+.gsi-material-button .gsi-material-button-icon {
+  height: 18px;
+  width: 18px;
+  min-width: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gsi-material-button .gsi-material-button-contents {
+  flex-grow: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+

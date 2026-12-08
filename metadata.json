@@ -1,0 +1,6 @@
+{
+  "name": "DJ TUZEN — Booking DJ & Thiết Bị Sự Kiện",
+  "description": "Trang booking online chính thức của DJ TUZEN — biểu diễn Vinahouse, Houselak, Vinapsy và cho thuê Súng Khói LED, Bàn DJ Pioneer XDJ-RX2 toàn quốc.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
